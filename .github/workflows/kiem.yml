@@ -1,0 +1,29 @@
+name: Kiểm 21 ví dụ
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Pillow
+        run: python -m pip install pillow
+      - name: Kiểm có Chrome
+        run: google-chrome --version
+      - name: Dựng 21 ví dụ và chạy máy kiểm
+        env:
+          CHROME: google-chrome
+        run: bash tests/dung-vi-du.sh
+      - name: Lưu ảnh đã dựng
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: anh-vi-du
+          path: ket-qua/*/anh.png

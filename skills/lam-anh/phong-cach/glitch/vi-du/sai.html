@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Glitch · "AI trả lời sai với khách thì sao?" (Bốn cam kết): một bong bóng chat lớn, nửa trên bị lỗi tín hiệu
+     (cắt lát, tách kênh vàng và xanh), một vạch vàng ngang, nửa dưới sạch. Lỗi dừng ở chỗ người duyệt. Nền navy, khổ vuông. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<style>
+  [data-style="glitch"] { display: flex; flex-direction: column; justify-content: space-between; }
+  .gl-ve { left: 0; top: 0; width: 100%; height: 100%; }
+  .duoi { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="glitch" style="--c-vua:76px; --c-nho:30px">
+  <svg class="gl-ve" id="ve" viewBox="0 0 1080 1080" shape-rendering="crispEdges">
+    <g id="bong">
+      <path d="M150 330 H930 V790 H340 L230 880 V790 H150 Z" fill="#fff"/>
+      <rect x="230" y="410" width="560" height="34" fill="var(--blue)"/>
+      <rect x="230" y="480" width="430" height="34" fill="var(--blue)"/>
+      <rect x="230" y="620" width="600" height="34" fill="var(--blue)"/>
+      <rect x="230" y="690" width="360" height="34" fill="var(--blue)"/>
+    </g>
+    <rect x="96" y="566" width="888" height="12" fill="var(--sun)"/>
+  </svg>
+  <h1 class="gl-tieu">AI trả lời sai<br>với khách thì sao?</h1>
+  <div class="duoi"><p class="gl-nho" style="max-width:600px">AI đề xuất, người duyệt rồi mới gửi.</p><img class="gl-logo" src="{{LOGO_NGANG_TRANG}}" alt="TensorLab"></div>
+</main>
+<script src="{{PHONG_CACH}}/glitch/glitch.js"></script>
+<script>
+  const ve = document.getElementById('ve'), bong = document.getElementById('bong');
+  // Nửa trên: tách kênh rồi cắt lát; nửa dưới giữ nguyên
+  const tren = bong.cloneNode(true); tren.removeAttribute('id'); ve.insertBefore(tren, bong);
+  const ctren = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath'); ctren.id = 'tren';
+  ctren.innerHTML = '<rect x="-500" y="0" width="2080" height="566"/>';
+  const cduoi = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath'); cduoi.id = 'duoi';
+  cduoi.innerHTML = '<rect x="0" y="566" width="1080" height="600"/>';
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs'); defs.append(ctren, cduoi); ve.prepend(defs);
+  bong.setAttribute('clip-path', 'url(#duoi)');
+  const nhom = Glitch.tach(tren, [{ mau: 'var(--sun)', dx: -18, dy: 0 }, { mau: 'var(--blue)', dx: 18, dy: 6 }]);
+  const v = document.createElementNS('http://www.w3.org/2000/svg', 'g'); v.setAttribute('clip-path', 'url(#tren)');
+  ve.insertBefore(v, nhom); v.appendChild(nhom);
+  Glitch.cat(nhom, { lat: 9, lech: 90, hat: 5, chi: [330, 566] });
+  // Vài vệt kéo ngang từ mép phải nửa trên ra tới mép ảnh, như dòng điểm ảnh bị kéo dài
+  [[372, 10, '#fff'], [430, 6, 'var(--sun)'], [498, 14, '#fff'], [530, 6, 'var(--blue)']].forEach(([y, h, m], i) => {
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    Object.entries({ x: 930 + i * 12, y, width: 200, height: h, fill: m }).forEach(([k, val]) => r.setAttribute(k, val)); ve.appendChild(r);
+  });
+</script>
+</body>
+</html>

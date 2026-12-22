@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Tạp chí · trang trích: dấu ngoặc kép lớn màu xanh, câu trích bằng chữ có chân, một cụm có vạch dạ quang.
+     Câu lấy từ câu chuyện thương hiệu. Khổ vuong 1080×1080. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<script src="{{PHONG_CACH}}/tap-chi/tap-chi.js"></script>
+<style>
+  [data-style="tap-chi"] { --giay-tc: var(--cream); display: flex; flex-direction: column; }
+  .dau { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; }
+  .dau img { height: 40px; }
+  .ngoac { font-size: 720px; line-height: 1; height: 300px; color: var(--blue); margin: 10px 0 0 -24px; font-weight: 300; }
+  .trich { margin-top: 0; }
+  .nguon { margin-top: auto; display: flex; gap: 24px; align-items: baseline; padding-top: 22px; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="tap-chi" style="--c-vua:96px; --c-nho:28px">
+  <div class="dau"><span class="tc-nhan">Góc nhìn</span><img src="{{LOGO_NGANG}}" alt="TensorLab"></div>
+  <hr class="tc-ke">
+  <div class="tc-serif ngoac">“</div>
+  <h1 class="tc-tieu trich">Phần mềm không hỏng.<br>Chỗ hỏng nằm <em class="tc-da-quang">giữa</em> chúng.</h1>
+  <div class="nguon"><span class="tc-nho">Câu chuyện của TensorLab</span></div>
+  <hr class="tc-ke manh">
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Chữ động · "Làm nhỏ, thắng trước": chữ "nhỏ" lặp bảy dòng, mỗi dòng rộng hơn, đậm hơn, to hơn, dòng cuối thành "thắng".
+     Câu lấy từ nội dung của thương hiệu mẫu. Nền xanh, logo trắng. Khổ vuông. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<style>
+  [data-style="chu-dong"] { display: flex; flex-direction: column; }
+  .cd-lap { margin-top: auto; }
+  .tren { display: flex; justify-content: space-between; align-items: flex-start; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="chu-dong" style="--c-nho:32px">
+  <div class="tren"><p class="cd-nhan">Làm nhỏ, thắng trước.</p><img class="cd-logo" src="{{LOGO_NGANG_TRANG}}" alt="TensorLab"></div>
+  <div class="cd-lap" data-chu="nhỏ" data-lan="7" data-wdth="25,151" data-wght="90,740" data-co="44,250" data-cuoi="thắng" data-mau-cuoi="sun"></div>
+</main>
+<script src="{{PHONG_CACH}}/chu-dong/chu-dong.js"></script>
+</body>
+</html>

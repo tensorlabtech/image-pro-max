@@ -1,0 +1,13 @@
+{
+  "name": "lam-anh",
+  "version": "1.0.0",
+  "description": "Làm ảnh tĩnh bằng code theo 21 style đồ hoạ, màu, font và logo lấy từ một file cấu hình thương hiệu.",
+  "keywords": ["image", "poster", "social", "design", "vietnamese"],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Làm ảnh",
+    "shortDescription": "Ảnh tĩnh bằng code theo 21 style đồ hoạ",
+    "developerName": "TensorLab",
+    "category": "Design"
+  }
+}

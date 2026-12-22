@@ -1,0 +1,6 @@
+{
+  "name": "lam-anh",
+  "description": "Làm ảnh tĩnh bằng code theo 21 style đồ hoạ, màu, font và logo lấy từ một file cấu hình thương hiệu.",
+  "version": "1.0.0",
+  "author": { "name": "TensorLab" }
+}

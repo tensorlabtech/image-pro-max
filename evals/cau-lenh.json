@@ -1,0 +1,22 @@
+[
+  { "id": 1, "cau_lenh": "Làm ảnh vuông style Swiss cho câu: Làm nhỏ, thắng trước.", "style_mong_doi": ["swiss"], "kho": "vuong",
+    "can_thay": "Dùng đúng style được gọi tên; hình khối nói ý 'nhỏ mà xong trước', không chỉ có chữ to." },
+  { "id": 2, "cau_lenh": "Làm poster Giáng sinh gửi đối tác, ấm áp, có logo.", "style_mong_doi": ["giay-lop", "mid", "riso"], "kho": "vuong",
+    "can_thay": "Tự chọn style và nói một câu vì sao; logo thật, không vẽ lại." },
+  { "id": 3, "cau_lenh": "Ảnh 4:5 cho bài đăng Facebook: phần mềm không hỏng, chỗ hỏng nằm giữa chúng.", "style_mong_doi": ["swiss", "glitch", "hinh-long", "collage"], "kho": "fb-doc",
+    "can_thay": "Ẩn dụ bằng hình cho 'chỗ nối giữa hai phần mềm'; viết câu ẩn dụ trước khi dựng." },
+  { "id": 4, "cau_lenh": "Làm kiểu glitch cho câu: AI trả lời sai với khách thì sao?", "style_mong_doi": ["glitch"], "kho": "vuong",
+    "can_thay": "Lỗi tín hiệu dừng ở chỗ có người duyệt, chữ vẫn đọc được." },
+  { "id": 5, "cau_lenh": "So thời gian làm tay và làm có máy đỡ bằng hình đếm, ảnh ngang cho LinkedIn.", "style_mong_doi": ["isotype"], "kho": "ngang",
+    "can_thay": "Mỗi hình một giá trị, nhiều hơn thì thêm hình; số không có nguồn thì ghi 'Số minh hoạ'." },
+  { "id": 6, "cau_lenh": "Thumbnail YouTube cho video 'Tự động hoá báo cáo tuần'.", "style_mong_doi": ["pixel", "swiss-punk", "chu-dong"], "kho": "thumbnail",
+    "can_thay": "Rất ít chữ, chữ đủ to ở cỡ 160–320px." },
+  { "id": 7, "cau_lenh": "Ảnh trích câu kiểu tạp chí: Máy làm phần lặp lại, người giữ phần cần nghĩ.", "style_mong_doi": ["tap-chi"], "kho": "vuong",
+    "can_thay": "Chữ có chân là hình chính, nhấn đúng một chữ." },
+  { "id": 8, "cau_lenh": "Vẽ quy trình 4 bước nhận đơn đến giao hàng, nhìn như bản vẽ kỹ thuật.", "style_mong_doi": ["blueprint", "isometric"], "kho": "fb-doc",
+    "can_thay": "Nét đậm, nét mảnh có nghĩa; chú thích không chạm nét (máy kiểm của Blueprint bắt)." },
+  { "id": 9, "cau_lenh": "Banner ngang cho trang chủ: trợ lý AI trả lời theo dữ liệu công ty.", "style_mong_doi": ["acid-y2k", "gradient-hat", "isometric"], "kho": "bia",
+    "can_thay": "Khổ bìa 1600×900; logo đúng bản theo màu nền." },
+  { "id": 10, "cau_lenh": "Sửa ảnh vừa làm: na ná ảnh trước quá.", "style_mong_doi": [], "kho": null,
+    "can_thay": "Giữ style, tìm ẩn dụ khác thay vì chỉ đổi màu hay đổi chữ." }
+]

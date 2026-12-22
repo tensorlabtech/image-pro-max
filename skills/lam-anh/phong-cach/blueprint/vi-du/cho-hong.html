@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Blueprint · một đường ống dữ liệu vẽ mặt cắt: hai đoạn ống thật bắt bích, đoạn giữa chỉ là nét khuất.
+     Chuỗi kích thước đo thời gian: vài giây, 2 ngày, vài giây. Bảng kê ba phần, chấm vàng ở đoạn giữa. Khổ fb-doc 1080×1350. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<style>
+  .dau { position: absolute; left: 120px; top: 120px; }
+  .dau .bp-nhan { margin-bottom: 18px; }
+  .logo { position: absolute; right: 120px; top: 128px; height: 40px; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="blueprint" style="--c-vua:76px; --c-nho:28px">
+  <svg class="bp-to"></svg>
+  <div class="dau">
+    <p class="bp-nhan hoa">Bản vẽ một đơn hàng</p>
+    <h1 class="bp-tieu">Chỗ hỏng<br>nằm giữa.</h1>
+  </div>
+  <img class="logo" src="{{LOGO_NGANG_TRANG}}" alt="TensorLab">
+  <svg class="bp-hinh">
+    <g id="ong">
+      <!-- đoạn trên: sàn bán hàng -->
+      <rect class="gach" x="340" y="400" width="22" height="210"/><rect class="gach" x="498" y="400" width="22" height="210"/>
+      <path class="dam" d="M340,400V610 M362,400V610 M498,400V610 M520,400V610"/>
+      <path class="manh" d="M340,400 q22.5,-12 45,0 t45,0 t45,0 t45,0"/>
+      <rect class="gach" x="295" y="610" width="67" height="30"/><rect class="gach" x="498" y="610" width="67" height="30"/>
+      <path class="dam" d="M295,610H565V640H295Z M362,610V640 M498,610V640"/>
+      <!-- đoạn giữa: không có ống, chỉ có nét khuất -->
+      <path class="an" d="M340,640V800 M520,640V800"/>
+      <!-- đoạn dưới: phần mềm kế toán -->
+      <rect class="gach" x="295" y="800" width="67" height="30"/><rect class="gach" x="498" y="800" width="67" height="30"/>
+      <path class="dam" d="M295,800H565V830H295Z M362,800V830 M498,800V830"/>
+      <rect class="gach" x="340" y="830" width="22" height="180"/><rect class="gach" x="498" y="830" width="22" height="180"/>
+      <path class="dam" d="M340,830V1010 M362,830V1010 M498,830V1010 M520,830V1010"/>
+      <path class="manh" d="M340,1010 q22.5,-12 45,0 t45,0 t45,0 t45,0"/>
+      <!-- đường tâm ống và tâm bu lông -->
+      <path class="tam" d="M430,372V1036 M318,596V654 M542,596V654 M318,786V844 M542,786V844"/>
+    </g>
+    <g data-kt="520,400 565,640" data-tai="660" data-nhan="vài giây"></g>
+    <g data-kt="565,640 565,800" data-tai="660" data-nhan="2 ngày"></g>
+    <g data-kt="565,800 520,1010" data-tai="660" data-nhan="vài giây"></g>
+    <g data-bong="1" data-xy="200,470" data-tro="351,505"></g>
+    <g data-bong="2" data-xy="200,660" data-tro="417,717" data-dau="khong"></g>
+    <g data-bong="3" data-xy="200,880" data-tro="351,915"></g>
+    <g data-cham="430,720"></g>
+    <g id="bang">
+      <path class="manh" d="M470,1044H966V1244H470Z M470,1094H966 M470,1144H966 M470,1194H966 M526,1044V1244 M824,1044V1244"/>
+      <text x="498" y="1071" text-anchor="middle" dominant-baseline="central" font-size="28">SỐ</text>
+      <text x="540" y="1071" dominant-baseline="central" font-size="28">TÊN</text>
+      <text x="838" y="1071" dominant-baseline="central" font-size="28">GHI CHÚ</text>
+      <text x="498" y="1121" text-anchor="middle" dominant-baseline="central" font-size="28">1</text>
+      <text x="540" y="1121" dominant-baseline="central" font-size="28">Sàn bán hàng</text>
+      <text x="838" y="1121" dominant-baseline="central" font-size="28">tốt</text>
+      <text x="498" y="1171" text-anchor="middle" dominant-baseline="central" font-size="28">2</text>
+      <text x="540" y="1171" dominant-baseline="central" font-size="28">Người chép tay</text>
+      <text x="838" y="1171" dominant-baseline="central" font-size="28">AI vào</text>
+      <text x="498" y="1221" text-anchor="middle" dominant-baseline="central" font-size="28">3</text>
+      <text x="540" y="1221" dominant-baseline="central" font-size="28">Phần mềm kế toán</text>
+      <text x="838" y="1221" dominant-baseline="central" font-size="28">tốt</text>
+    </g>
+  </svg>
+</main>
+<script src="{{PHONG_CACH}}/blueprint/blueprint.js"></script>
+</body>
+</html>

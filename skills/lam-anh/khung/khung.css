@@ -1,0 +1,32 @@
+/* Nền chung cho mọi style. Style nào cũng nạp file này trước, rồi file JS của style.
+   Màu và font thương hiệu KHÔNG ghi ở đây: scripts/dung.py đọc thuong-hieu/thuong-hieu.json và chèn
+   --blue, --sun, --navy, --ink, --cream, --font-chinh, cùng --rong, --cao, --le (lề 6% cạnh ngắn) trước khi dựng.
+   Chữ to dùng độ đậm vừa; cỡ chữ nhỏ nhất theo chung.CHU_TOI_THIEU. */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&display=block');
+
+:root {
+  --giay: #FFFFFF;
+  --muc-70: color-mix(in srgb, var(--ink) 70%, transparent);   /* chữ phụ: cùng màu mực, mờ hơn */
+  --nen: var(--giay);
+  --font-chinh: 'Google Sans Flex';
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: var(--rong); height: var(--cao); overflow: hidden; }
+body {
+  font-family: var(--font-chinh), sans-serif; font-weight: 400; color: var(--ink);
+  background: var(--nen); -webkit-font-smoothing: antialiased; font-optical-sizing: auto;
+}
+
+/* Khung: cả ảnh. */
+.khung { position: relative; width: var(--rong); height: var(--cao); padding: var(--le); overflow: hidden; background: var(--nen); }
+
+/* Phần được phép tràn mép hay đặt tự do: máy kiểm không bắt lỗi tràn và bám cột. */
+.tran { position: absolute; }
+
+/* Chữ cực lớn vừa khít bề rộng: mỗi dòng một .dong trong khối .vua; khung/khung.js đo và chỉnh cỡ. */
+.vua .dong { display: block; white-space: nowrap; }
+
+/* Icon Solar chèn bằng {{ICON:ten}}: cỡ 1em, màu theo color. Chỉ dùng nhỏ, kèm nhãn hay danh sách. */
+.icon { display: inline-block; vertical-align: -0.12em; }

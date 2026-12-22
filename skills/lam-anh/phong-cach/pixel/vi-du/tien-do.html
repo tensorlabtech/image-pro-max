@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Pixel · "Không hứa tự động 100%" (Điều TensorLab không làm): thanh tiến độ ô vuông kiểu máy cũ, phần đầu
+     tô vàng, phần cuối là ô trống viền trắng, có con trỏ người ở chỗ chuyển. Nền xanh, logo trắng. Khổ vuông. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<style>
+  [data-style="pixel"] { display: flex; flex-direction: column; justify-content: space-between; }
+  .px-ve { left: 0; top: 0; width: 100%; height: 100%; }
+  .duoi { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="pixel" style="--c-vua:84px; --c-nho:30px">
+  <svg class="px-ve" id="ve" viewBox="0 0 1080 1080" shape-rendering="crispEdges"></svg>
+  <h1 class="px-tieu">Không hứa<br>tự động 100%.</h1>
+  <div class="duoi"><p class="px-nho" style="max-width:560px">Phần máy làm được thì máy làm. Phần cần người thì người duyệt.</p><img class="px-logo" src="{{LOGO_NGANG_TRANG}}" alt="TensorLab"></div>
+</main>
+<script src="{{PHONG_CACH}}/pixel/pixel.js"></script>
+<script>
+  const ve = document.getElementById('ve'), s = 12, x0 = 84, y0 = 470;
+  // Thanh tiến độ 9 ô lớn: 7 ô vàng đặc, 2 ô chỉ có viền trắng (mỗi ô lớn là 8×8 điểm)
+  const dac = Array(8).fill('ssssssss'), vien = ['wwwwwwww', 'w......w', 'w......w', 'w......w', 'w......w', 'w......w', 'w......w', 'wwwwwwww'];
+  for (let i = 0; i < 9; i++) Pixel.anh(ve, { x: x0 + i * 106, y: y0, o: s, bang: { s: 'var(--sun)', w: '#fff' }, hinh: i < 7 ? dac : vien });
+  // Khung ngoài của thanh, nét 1 điểm
+  Pixel.anh(ve, { x: x0 - 2 * s, y: y0 - 2 * s, o: s, bang: { w: '#fff' }, hinh: ['w'.repeat(82), ...Array(10).fill('w' + '.'.repeat(80) + 'w'), 'w'.repeat(82)] });
+  // Con trỏ tay chỉ vào ô trống đầu tiên: người làm phần còn lại
+  const tay = ['..ww......', '..wbw.....', '..wbw.....', '..wbwww...', '..wbwbwww.', 'wwwbwbwbw.', 'wbwbbbbbw.', 'wbbbbbbbw.', '.wbbbbbw..', '..wbbbbw..', '...wwwww..'];
+  Pixel.anh(ve, { x: 84 + 7 * 106 + 20, y: y0 + 120, o: s, bang: { w: '#fff', b: 'var(--ink)' }, hinh: tay });
+</script>
+</body>
+</html>

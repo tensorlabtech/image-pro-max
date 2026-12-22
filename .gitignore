@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+/anh/
+/ket-qua/
+_dung-*.html
+_do-*.html
+_logo_*.svg
+_bieu_tuong_*.svg
+*.dung.json
+*.kiem.md

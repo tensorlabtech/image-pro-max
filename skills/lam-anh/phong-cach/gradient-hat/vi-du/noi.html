@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Gradient hạt · "Chỗ hỏng nằm giữa chúng": hai quầng màu mềm (xanh và vàng) bị cắt thẳng ở giữa, vòng tròn trắng gãy lệch ở đường cắt.
+     Câu lấy từ nội dung của thương hiệu mẫu. Nền xanh, logo trắng. Khổ vuông. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{KHUNG_CSS}}">
+<style>
+  [data-style="gradient-hat"] { display: flex; flex-direction: column; justify-content: space-between; background: var(--navy); }
+  .nua { position: absolute; top: 0; height: 100%; width: 50%; overflow: hidden; }
+  .nua.trai { left: 0; } .nua.phai { left: 50%; }
+  .k1 { width: 1300px; height: 1300px; left: -300px; top: -40px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--blue) 45%, #fff) 0%, var(--blue) 36%, color-mix(in srgb, var(--blue) 0%, transparent) 70%); }
+  .k2 { width: 1300px; height: 1300px; left: -480px; top: 60px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sun) 50%, #fff) 0%, var(--sun) 34%, color-mix(in srgb, var(--sun) 0%, transparent) 70%); }
+  .tren { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+</style>
+</head>
+<body>
+<main class="khung" data-style="gradient-hat" style="--c-vua:76px; --c-nho:30px">
+  <div class="nua trai"><div class="gh-khoi k1"></div></div><div class="nua phai"><div class="gh-khoi k2"></div></div>
+  <svg style="position:absolute;left:0;top:0;width:100%;height:100%" viewBox="0 0 1080 1080">
+    <path d="M540 380 A220 220 0 0 0 540 820" fill="none" stroke="#fff" stroke-width="8"/>
+    <path d="M540 440 A220 220 0 0 1 540 880" fill="none" stroke="#fff" stroke-width="8"/>
+  </svg>
+  <div class="tren"><h1 class="gh-tieu">Chỗ hỏng<br>nằm giữa<br>chúng.</h1><img class="gh-logo" src="{{LOGO_NGANG_TRANG}}" alt="TensorLab"></div>
+  <p class="gh-nho">Phần mềm không hỏng.</p>
+</main>
+<script src="{{PHONG_CACH}}/gradient-hat/gradient-hat.js"></script>
+</body>
+</html>
