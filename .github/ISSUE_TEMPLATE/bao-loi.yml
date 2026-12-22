@@ -1,0 +1,31 @@
+name: Báo lỗi
+description: Ảnh dựng sai, máy kiểm báo nhầm, cài không được
+title: "[Lỗi] "
+body:
+  - type: textarea
+    id: chuyen-gi
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Bạn làm gì, mong thấy gì và thấy gì. Kéo ảnh vào đây nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: lap-lai
+    attributes:
+      label: Câu lệnh hoặc file HTML gây lỗi
+      description: Dán câu bạn gõ cho AI, hoặc phần HTML và lệnh đã chạy.
+  - type: input
+    id: style
+    attributes:
+      label: Style và khổ ảnh
+      placeholder: swiss, vuong
+  - type: input
+    id: may
+    attributes:
+      label: Máy của bạn
+      placeholder: macOS 15, Chrome 140, Python 3.12, Claude Code
+  - type: textarea
+    id: ket-qua
+    attributes:
+      label: Kết quả từ dung.py hoặc kiem.py
+      render: text
