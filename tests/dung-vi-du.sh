@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dựng lại ví dụ của cả 21 style bằng thương hiệu mẫu rồi chạy máy kiểm.
+# Dựng lại ví dụ của mọi style bằng thương hiệu mẫu rồi chạy máy kiểm.
 # Thoát mã 1 nếu một ví dụ không dựng được hoặc máy kiểm báo TRƯỢT. Ảnh ra ở ket-qua/.
 set -u
 GOC="$(cd "$(dirname "$0")/.." && pwd)"

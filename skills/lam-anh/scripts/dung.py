@@ -90,7 +90,7 @@ def main():
     print("Tiếp: kiem.py", png)
 
 
-DO_JS = """<script>document.fonts.ready.then(()=>{const W=innerWidth,H=innerHeight;let min=1e9,minChu='',tran=[],chu=[],chat=[],damLon=[];
+DO_JS = """<script>document.fonts.ready.then(()=>{const W=__RONG__,H=__CAO__;let min=1e9,minChu='',tran=[],chu=[],chat=[],damLon=[];
 for(const el of document.body.querySelectorAll('*')){const t=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
 if(!t)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
 const f=parseFloat(cs.fontSize);if(f<min){min=f;minChu=t.slice(0,40);}
@@ -116,7 +116,10 @@ def do_luong(page, tam, rong, cao):
     """Lượt hai: mở trang trong Chrome, đo cỡ chữ nhỏ nhất, số chữ, chữ tràn khung."""
     import tempfile
     trang = tam.with_name("_do-" + tam.name)
-    trang.write_text(page.replace("</body>", DO_JS + "</body>", 1), encoding="utf-8")
+    # Đo chữ tràn theo khổ ảnh, không theo innerWidth/innerHeight: Chrome bản mới chạy --headless=new
+    # có khung nhìn thấp hơn --window-size, đo theo khung nhìn sẽ báo nhầm chữ sát đáy là tràn.
+    js = DO_JS.replace("__RONG__", str(rong)).replace("__CAO__", str(cao))
+    trang.write_text(page.replace("</body>", js + "</body>", 1), encoding="utf-8")
     out = Path(tempfile.mkdtemp()) / "dom.html"
     try:
         chup(trang, out, rong, cao, 1, "dom")

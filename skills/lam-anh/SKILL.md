@@ -1,6 +1,6 @@
 ---
 name: lam-anh
-description: Làm ảnh tĩnh bằng code để đăng hay trình chiếu, theo một trong 21 style trong phong-cach/, màu, font và logo lấy từ thư mục thương hiệu. Dùng khi cần ảnh cho bài đăng, poster, banner, ảnh bìa, thumbnail, slide một trang, khi muốn minh hoạ một ý thành hình, khi gọi tên một style, hoặc khi sửa một ảnh đã làm. Ảnh chụp hay ảnh người như thật, biểu đồ số liệu thật, thiết kế logo và video không thuộc skill này.
+description: Làm ảnh tĩnh bằng code để đăng hay trình chiếu, theo một trong các style trong phong-cach/, màu, font và logo lấy từ thư mục thương hiệu. Dùng khi cần ảnh cho bài đăng, poster, banner, ảnh bìa, thumbnail, slide một trang, khi muốn minh hoạ một ý thành hình, khi gọi tên một style, hoặc khi sửa một ảnh đã làm. Ảnh chụp hay ảnh người như thật, biểu đồ số liệu thật, thiết kế logo và video không thuộc skill này.
 ---
 
 # Làm ảnh

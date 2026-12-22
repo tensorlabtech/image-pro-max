@@ -1,4 +1,4 @@
-name: Kiểm 21 ví dụ
+name: Kiểm các ví dụ
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       # Chụp bằng Puppeteer: khung nhìn đúng bằng khổ ảnh, nên phép đo chữ tràn khung khớp với ảnh.
       - name: Cài Puppeteer
         run: npm install --prefix tests --no-save --no-package-lock puppeteer
-      - name: Dựng 21 ví dụ và chạy máy kiểm
+      - name: Dựng các ví dụ và chạy máy kiểm
         env:
           CHROME_SHOT: node ${{ github.workspace }}/tests/chup.mjs {url} {out} {w} {h} {s}
         run: bash tests/dung-vi-du.sh

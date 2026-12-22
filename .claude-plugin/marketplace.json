@@ -2,6 +2,6 @@
   "name": "lam-anh",
   "owner": { "name": "TensorLab" },
   "plugins": [
-    { "name": "lam-anh", "source": "./", "description": "Làm ảnh tĩnh bằng code theo 21 style đồ hoạ." }
+    { "name": "lam-anh", "source": "./", "description": "Làm ảnh tĩnh bằng code theo nhiều style đồ hoạ." }
   ]
 }

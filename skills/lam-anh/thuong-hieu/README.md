@@ -1,6 +1,6 @@
 # Thương hiệu
 
-Thư mục này giữ mọi thứ riêng của một thương hiệu: màu, font, logo và luật dùng logo. Mọi style trong `phong-cach/` lấy màu từ đây qua biến CSS, nên đổi thư mục này là cả 21 style đổi theo.
+Thư mục này giữ mọi thứ riêng của một thương hiệu: màu, font, logo và luật dùng logo. Mọi style trong `phong-cach/` lấy màu từ đây qua biến CSS, nên đổi thư mục này là các style đổi theo.
 
 Bản đi kèm là thương hiệu mẫu TensorLab. Logo TensorLab chỉ để chạy thử và xem ví dụ; dùng cho ảnh của mình thì thay bằng thương hiệu của mình.
 

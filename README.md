@@ -1,33 +1,33 @@
 # Làm ảnh
 
-Skill cho Claude Code và Codex làm ảnh tĩnh bằng code: bài đăng, poster, ảnh bìa, thumbnail, slide một trang. Mỗi ảnh theo một trong 21 style đồ hoạ, còn màu, font và logo lấy từ một file cấu hình thương hiệu.
+Skill cho Claude Code và Codex làm ảnh tĩnh bằng code: bài đăng, poster, ảnh bìa, thumbnail, slide một trang. Mỗi ảnh theo một trong các style đồ hoạ, còn màu, font và logo lấy từ một file cấu hình thương hiệu.
 
 [![Giấy phép: MIT](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-MIT-036AE5)](LICENSE)
-[![Kiểm 21 ví dụ](https://github.com/tensorlabtech/lam-anh/actions/workflows/kiem.yml/badge.svg)](https://github.com/tensorlabtech/lam-anh/actions/workflows/kiem.yml)
+[![Kiểm các ví dụ](https://github.com/tensorlabtech/lam-anh/actions/workflows/kiem.yml/badge.svg)](https://github.com/tensorlabtech/lam-anh/actions/workflows/kiem.yml)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-0A1A3A)](#cài)
 [![Codex](https://img.shields.io/badge/Codex-skill-0A1A3A)](#cài)
 
-![21 style của skill Làm ảnh](docs/gioi-thieu.png)
+![Các style của skill Làm ảnh](docs/gioi-thieu.png)
 
 ## Có gì
 
-- **21 style**, mỗi style một thư mục: ghi chú rút từ ảnh thật (`luat.md`), một bộ dựng CSS và JS, một ví dụ HTML, một ảnh giới thiệu dựng bằng chính style đó.
+- **Nhiều style**, mỗi style một thư mục: ghi chú rút từ ảnh thật (`luat.md`), một bộ dựng CSS và JS, một ví dụ HTML, một ảnh giới thiệu dựng bằng chính style đó.
 - **Dựng bằng Chrome:** `dung.py` biến một file HTML thành PNG hay PDF đúng khổ: vuông, dọc 4:5, story, ngang, bìa, slide, poster, thumbnail.
 - **Tự kiểm:** `kiem.py` bắt chữ quá nhỏ để đọc trên điện thoại, chữ tràn khung, dấu tiếng Việt chạm dòng trên, màu ngoài bảng màu, logo sai nền.
-- **Thương hiệu tách riêng:** một thư mục `thuong-hieu/` với `thuong-hieu.json` và hai file logo. Đổi thư mục này là cả 21 style đổi theo. Bản đi kèm là thương hiệu mẫu TensorLab.
+- **Thương hiệu tách riêng:** một thư mục `thuong-hieu/` với `thuong-hieu.json` và hai file logo. Đổi thư mục này là mọi style đổi theo. Bản đi kèm là thương hiệu mẫu TensorLab.
 
-## 21 style
+## Các style
 
 Bấm vào ảnh để đọc ghi chú của style.
 
 <table>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/swiss/luat.md"><img src="skills/lam-anh/phong-cach/swiss/gioi-thieu.png" width="260" alt="Swiss"></a><br><b>Swiss</b></td><td align="center"><a href="skills/lam-anh/phong-cach/blueprint/luat.md"><img src="skills/lam-anh/phong-cach/blueprint/gioi-thieu.png" width="260" alt="Blueprint"></a><br><b>Blueprint</b></td><td align="center"><a href="skills/lam-anh/phong-cach/riso/luat.md"><img src="skills/lam-anh/phong-cach/riso/gioi-thieu.png" width="260" alt="Risograph"></a><br><b>Risograph</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/tap-chi/luat.md"><img src="skills/lam-anh/phong-cach/tap-chi/gioi-thieu.png" width="260" alt="Tạp chí"></a><br><b>Tạp chí</b></td><td align="center"><a href="skills/lam-anh/phong-cach/bao-in/luat.md"><img src="skills/lam-anh/phong-cach/bao-in/gioi-thieu.png" width="260" alt="Báo in"></a><br><b>Báo in</b></td><td align="center"><a href="skills/lam-anh/phong-cach/isotype/luat.md"><img src="skills/lam-anh/phong-cach/isotype/gioi-thieu.png" width="260" alt="Isotype"></a><br><b>Isotype</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/mid/luat.md"><img src="skills/lam-anh/phong-cach/mid/gioi-thieu.png" width="260" alt="Mid-century"></a><br><b>Mid-century</b></td><td align="center"><a href="skills/lam-anh/phong-cach/chu-dong/luat.md"><img src="skills/lam-anh/phong-cach/chu-dong/gioi-thieu.png" width="260" alt="Chữ động"></a><br><b>Chữ động</b></td><td align="center"><a href="skills/lam-anh/phong-cach/hoa-van/luat.md"><img src="skills/lam-anh/phong-cach/hoa-van/gioi-thieu.png" width="260" alt="Hoa văn code"></a><br><b>Hoa văn code</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/gradient-hat/luat.md"><img src="skills/lam-anh/phong-cach/gradient-hat/gioi-thieu.png" width="260" alt="Gradient hạt"></a><br><b>Gradient hạt</b></td><td align="center"><a href="skills/lam-anh/phong-cach/neo-brutal/luat.md"><img src="skills/lam-anh/phong-cach/neo-brutal/gioi-thieu.png" width="260" alt="Neo-brutalism"></a><br><b>Neo-brutalism</b></td><td align="center"><a href="skills/lam-anh/phong-cach/op-art/luat.md"><img src="skills/lam-anh/phong-cach/op-art/gioi-thieu.png" width="260" alt="Op-art"></a><br><b>Op-art</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/pixel/luat.md"><img src="skills/lam-anh/phong-cach/pixel/gioi-thieu.png" width="260" alt="Pixel"></a><br><b>Pixel</b></td><td align="center"><a href="skills/lam-anh/phong-cach/glitch/luat.md"><img src="skills/lam-anh/phong-cach/glitch/gioi-thieu.png" width="260" alt="Glitch"></a><br><b>Glitch</b></td><td align="center"><a href="skills/lam-anh/phong-cach/collage/luat.md"><img src="skills/lam-anh/phong-cach/collage/gioi-thieu.png" width="260" alt="Collage"></a><br><b>Collage</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/giay-lop/luat.md"><img src="skills/lam-anh/phong-cach/giay-lop/gioi-thieu.png" width="260" alt="Giấy nhiều lớp"></a><br><b>Giấy nhiều lớp</b></td><td align="center"><a href="skills/lam-anh/phong-cach/mot-net/luat.md"><img src="skills/lam-anh/phong-cach/mot-net/gioi-thieu.png" width="260" alt="Một nét"></a><br><b>Một nét</b></td><td align="center"><a href="skills/lam-anh/phong-cach/swiss-punk/luat.md"><img src="skills/lam-anh/phong-cach/swiss-punk/gioi-thieu.png" width="260" alt="Swiss-punk"></a><br><b>Swiss-punk</b></td></tr>
-<tr><td align="center"><a href="skills/lam-anh/phong-cach/hinh-long/luat.md"><img src="skills/lam-anh/phong-cach/hinh-long/gioi-thieu.png" width="260" alt="Hình lỏng"></a><br><b>Hình lỏng</b></td><td align="center"><a href="skills/lam-anh/phong-cach/acid-y2k/luat.md"><img src="skills/lam-anh/phong-cach/acid-y2k/gioi-thieu.png" width="260" alt="Acid Y2K"></a><br><b>Acid Y2K</b></td><td align="center"><a href="skills/lam-anh/phong-cach/isometric/luat.md"><img src="skills/lam-anh/phong-cach/isometric/gioi-thieu.png" width="260" alt="Isometric 3D"></a><br><b>Isometric 3D</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/swiss/luat.md"><img src="skills/lam-anh/phong-cach/swiss/gioi-thieu.png" width="260" alt="Swiss"></a><br><b>Swiss</b></td><td align="center"><a href="skills/lam-anh/phong-cach/riso/luat.md"><img src="skills/lam-anh/phong-cach/riso/gioi-thieu.png" width="260" alt="Risograph"></a><br><b>Risograph</b></td><td align="center"><a href="skills/lam-anh/phong-cach/blueprint/luat.md"><img src="skills/lam-anh/phong-cach/blueprint/gioi-thieu.png" width="260" alt="Blueprint"></a><br><b>Blueprint</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/neo-brutal/luat.md"><img src="skills/lam-anh/phong-cach/neo-brutal/gioi-thieu.png" width="260" alt="Neo-brutalism"></a><br><b>Neo-brutalism</b></td><td align="center"><a href="skills/lam-anh/phong-cach/gradient-hat/luat.md"><img src="skills/lam-anh/phong-cach/gradient-hat/gioi-thieu.png" width="260" alt="Gradient hạt"></a><br><b>Gradient hạt</b></td><td align="center"><a href="skills/lam-anh/phong-cach/tap-chi/luat.md"><img src="skills/lam-anh/phong-cach/tap-chi/gioi-thieu.png" width="260" alt="Tạp chí"></a><br><b>Tạp chí</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/glitch/luat.md"><img src="skills/lam-anh/phong-cach/glitch/gioi-thieu.png" width="260" alt="Glitch"></a><br><b>Glitch</b></td><td align="center"><a href="skills/lam-anh/phong-cach/collage/luat.md"><img src="skills/lam-anh/phong-cach/collage/gioi-thieu.png" width="260" alt="Collage"></a><br><b>Collage</b></td><td align="center"><a href="skills/lam-anh/phong-cach/acid-y2k/luat.md"><img src="skills/lam-anh/phong-cach/acid-y2k/gioi-thieu.png" width="260" alt="Acid Y2K"></a><br><b>Acid Y2K</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/isometric/luat.md"><img src="skills/lam-anh/phong-cach/isometric/gioi-thieu.png" width="260" alt="Isometric 3D"></a><br><b>Isometric 3D</b></td><td align="center"><a href="skills/lam-anh/phong-cach/swiss-punk/luat.md"><img src="skills/lam-anh/phong-cach/swiss-punk/gioi-thieu.png" width="260" alt="Swiss-punk"></a><br><b>Swiss-punk</b></td><td align="center"><a href="skills/lam-anh/phong-cach/mid/luat.md"><img src="skills/lam-anh/phong-cach/mid/gioi-thieu.png" width="260" alt="Mid-century"></a><br><b>Mid-century</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/op-art/luat.md"><img src="skills/lam-anh/phong-cach/op-art/gioi-thieu.png" width="260" alt="Op-art"></a><br><b>Op-art</b></td><td align="center"><a href="skills/lam-anh/phong-cach/isotype/luat.md"><img src="skills/lam-anh/phong-cach/isotype/gioi-thieu.png" width="260" alt="Isotype"></a><br><b>Isotype</b></td><td align="center"><a href="skills/lam-anh/phong-cach/chu-dong/luat.md"><img src="skills/lam-anh/phong-cach/chu-dong/gioi-thieu.png" width="260" alt="Chữ động"></a><br><b>Chữ động</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/mot-net/luat.md"><img src="skills/lam-anh/phong-cach/mot-net/gioi-thieu.png" width="260" alt="Một nét"></a><br><b>Một nét</b></td><td align="center"><a href="skills/lam-anh/phong-cach/pixel/luat.md"><img src="skills/lam-anh/phong-cach/pixel/gioi-thieu.png" width="260" alt="Pixel"></a><br><b>Pixel</b></td><td align="center"><a href="skills/lam-anh/phong-cach/bao-in/luat.md"><img src="skills/lam-anh/phong-cach/bao-in/gioi-thieu.png" width="260" alt="Báo in"></a><br><b>Báo in</b></td></tr>
+<tr><td align="center"><a href="skills/lam-anh/phong-cach/hinh-long/luat.md"><img src="skills/lam-anh/phong-cach/hinh-long/gioi-thieu.png" width="260" alt="Hình lỏng"></a><br><b>Hình lỏng</b></td><td align="center"><a href="skills/lam-anh/phong-cach/hoa-van/luat.md"><img src="skills/lam-anh/phong-cach/hoa-van/gioi-thieu.png" width="260" alt="Hoa văn code"></a><br><b>Hoa văn code</b></td><td align="center"><a href="skills/lam-anh/phong-cach/giay-lop/luat.md"><img src="skills/lam-anh/phong-cach/giay-lop/gioi-thieu.png" width="260" alt="Giấy nhiều lớp"></a><br><b>Giấy nhiều lớp</b></td></tr>
 </table>
 
 ## Cách skill làm việc
@@ -87,7 +87,7 @@ Mười câu mẫu kèm style mong đợi ở [`evals/cau-lenh.json`](evals/cau-
 - Hướng dẫn, ghi chú style và chữ mẫu viết bằng tiếng Việt.
 - Cần chạy được Chrome và Python. Trong chat trên web, skill chỉ viết được HTML theo hướng dẫn thay thế, chưa qua máy kiểm.
 - Đã dùng thật với Claude Code. Cách cài cho Codex và lệnh `/plugin marketplace add` theo tài liệu, chưa thử trên repo đã đăng.
-- Kiểm tự động chỉ kiểm 21 ví dụ có sẵn dựng được và qua máy kiểm. Đẹp hay không, ẩn dụ có hay không thì vẫn phải người xem.
+- Kiểm tự động chỉ kiểm các ví dụ có sẵn dựng được và qua máy kiểm. Đẹp hay không, ẩn dụ có hay không thì vẫn phải người xem.
 - Mục "Với thương hiệu mẫu" trong ghi chú mỗi style viết cho TensorLab; với thương hiệu khác, AI đọc như một ví dụ.
 - Style Chữ động cần một font biến thiên có trục độ rộng, như Google Sans Flex.
 - Chỉ làm ảnh tĩnh. Ảnh chụp, ảnh người như thật, biểu đồ số liệu thật, thiết kế logo và video không thuộc skill này.
@@ -105,7 +105,7 @@ skills/lam-anh/
   phong-cach/<style>/  luat.md, <style>.js, vi-du/, gioi-thieu.png
   scripts/             dung.py, kiem.py, ghep.py, chung.py
 evals/                 câu lệnh mẫu
-tests/                 dựng lại 21 ví dụ và chạy máy kiểm
+tests/                 dựng lại các ví dụ và chạy máy kiểm
 docs/                  ảnh đầu trang
 ```
 
