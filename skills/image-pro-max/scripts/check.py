@@ -108,6 +108,26 @@ def main():
     want = (round(meta["width"] * meta["scale"]), round(meta["height"] * meta["scale"]))
     if im.size != want:
         fails.append(f"Size is {im.size[0]}×{im.size[1]}, should be {want[0]}×{want[1]}.")
+    # The logo must show against what is right around it (the source alone can't tell what ends up behind it)
+    k = im.size[0] / meta["width"]
+    lin = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+    for lg in (m or {}).get("logos", []):
+        pad = 8
+        x0, y0 = max(0, lg["x"] - pad), max(0, lg["y"] - pad)
+        x1, y1 = min(meta["width"], lg["x"] + lg["w"] + pad), min(meta["height"], lg["y"] + lg["h"] + pad)
+        ring = []
+        for (a, b2, c, d) in [(x0, y0, x1, lg["y"]), (x0, lg["y"] + lg["h"], x1, y1), (x0, y0, lg["x"], y1), (lg["x"] + lg["w"], y0, x1, y1)]:
+            if c - a >= 1 and d - b2 >= 1:
+                tile = im.crop((round(a * k), round(b2 * k), round(c * k), round(d * k))).resize((8, 8))
+                ring += [tile.getpixel((i, j)) for i in range(8) for j in range(8)]
+        if not ring:
+            continue
+        lums = sorted(.2126 * lin(r / 255) + .7152 * lin(g / 255) + .0722 * lin(b / 255) for r, g, b in ring)
+        bg = lums[len(lums) // 2]
+        if lg["white"] and 1.05 / (bg + .05) < 1.5:
+            fails.append("The white logo sits on a light area and hardly shows: use {{LOGO}} or {{SYMBOL}} there, or move it onto a dark or primary area.")
+        if not lg["white"] and bg < .03:
+            warns.append("The color logo sits on a very dark area: check that it shows, or use the white version.")
 
     lines = [f"# Check {png.name}", "", f"Style {style} · {fmt} · {im.size[0]}×{im.size[1]}", ""]
     lines += [f"- FAIL: {x}" for x in fails] + [f"- WARN: {x}" for x in warns]

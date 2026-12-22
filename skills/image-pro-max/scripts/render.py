@@ -65,9 +65,9 @@ def main():
         if not f:
             continue
         if white:
-            uri = data_uri(*C.white_logo(f, b))
+            uri = data_uri(*C.white_logo(f, b)) + "#logo-white"
         else:
-            uri = f.resolve().as_uri()
+            uri = f.resolve().as_uri() + "#logo"
         page = page.replace("{{" + key + white + "}}", uri)
     page = re.sub(r"\{\{ICON:([a-z0-9-]+)\}\}", lambda m: C.svg_icon(m.group(1)), page)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)
@@ -116,7 +116,8 @@ words.push(t);
 if(f>=80&&+cs.fontWeight>=700)heavy.push(t.slice(0,30)+' ('+Math.round(f)+'px, '+cs.fontWeight+')');
 if(/[ẤẦẨẪẬẮẰẲẴẶẾỀỂỄỆỐỒỔỖỘỚỜỞỠỢỨỪỬỮỰÃẼĨÕŨỸ]/.test(t.toUpperCase()===t?t:'')||(/[ẤẦẨẪẬẮẰẲẴẶẾỀỂỄỆỐỒỔỖỘỚỜỞỠỢỨỪỬỮỰ]/.test(t.toUpperCase())&&cs.textTransform==='uppercase')){const lh=parseFloat(cs.lineHeight)/f;if(lh&&lh<1.03&&r.height>f*1.6)tight.push(t.slice(0,30)+' ('+lh.toFixed(2)+')');}}
 let icon=0;for(const ic of document.querySelectorAll('svg.icon'))icon=Math.max(icon,ic.getBoundingClientRect().height);
-const res={largest_icon:Math.round(icon),smallest_text_px:min,smallest_text:minText,words:words.join(' ').split(/\\s+/).filter(Boolean).length,overflow:over.slice(0,5),tight_diacritics:tight.slice(0,5),heavy_large:heavy.slice(0,5)};
+const logos=[];for(const im of document.querySelectorAll('img[src*="#logo"]')){const r=im.getBoundingClientRect();if(r.width>2&&r.height>2&&getComputedStyle(im).visibility!=='hidden')logos.push({white:/#logo-white$/.test(im.getAttribute('src')),x:r.left,y:r.top,w:r.width,h:r.height});}
+const res={logos:logos,largest_icon:Math.round(icon),smallest_text_px:min,smallest_text:minText,words:words.join(' ').split(/\\s+/).filter(Boolean).length,overflow:over.slice(0,5),tight_diacritics:tight.slice(0,5),heavy_large:heavy.slice(0,5)};
 const sw=document.querySelector('[data-style]');if(sw){const cs=getComputedStyle(sw),r0=sw.getBoundingClientRect(),pl=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||0;
 const tr=cs.gridTemplateColumns.split(' ').map(parseFloat);let x=r0.left+pl,starts=[],ends=[];for(const w of tr){starts.push(x);ends.push(x+w);x+=w+g;}
 const sizes=new Set(),weights=new Set(),centered=[],offgrid=[];

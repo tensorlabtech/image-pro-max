@@ -8,7 +8,7 @@
 
 [data-style="screenshot"] {
   --u: calc(var(--width) / 1080);
-  --sc-wall: color-mix(in oklab, var(--light) 68%, var(--sc-tint, var(--accent)) 32%);
+  --sc-wall: color-mix(in oklab, var(--light) 60%, var(--sc-tint, var(--accent)) 40%);
   --sc-card: color-mix(in oklab, white 90%, var(--light));
   --sc-text: var(--ink);
   --sc-soft: color-mix(in oklab, var(--sc-text) 55%, transparent);
@@ -25,9 +25,9 @@
    with a little grain so it reads as a photo. .sc-sun.blinds gives slatted light instead of window panes.
    Move the light with --sc-sun-x, --sc-sun-y, --sc-sun-angle. */
 .sc-sun { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  --sc-lit: color-mix(in oklab, color-mix(in oklab, var(--sc-wall) 88%, var(--sc-tint, var(--accent))) 55%, white 45%);
-  --sc-shade: color-mix(in oklab, var(--sc-wall) 72%, color-mix(in oklab, var(--sc-tint, var(--accent)) 45%, var(--dark)) 28%);
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in oklab, var(--sc-shade) 70%, var(--sc-lit)), var(--sc-shade) 70%); }
+  --sc-lit: oklch(from var(--sc-wall) calc(l + .05) calc(c * 1.05 + .005) calc(h - 6));
+  --sc-shade: oklch(from var(--sc-wall) calc(l - .1) calc(c * 1.2 + .015) calc(h - 12));
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in oklab, var(--sc-shade) 55%, var(--sc-lit)), var(--sc-shade) 75%); }
 .sc-sun::before { content: ''; position: absolute;
   left: var(--sc-sun-x, -14%); top: var(--sc-sun-y, -8%); width: 96%; height: 104%;
   transform: rotate(var(--sc-sun-angle, -9deg)) skewX(-16deg);
@@ -35,13 +35,14 @@
     linear-gradient(90deg, transparent 48%, var(--sc-shade) 48%, var(--sc-shade) 52%, transparent 52%),
     linear-gradient(180deg, transparent 31%, var(--sc-shade) 31%, var(--sc-shade) 35%, transparent 35%, transparent 64%, var(--sc-shade) 64%, var(--sc-shade) 68%, transparent 68%),
     var(--sc-lit);
-  filter: blur(calc(13 * var(--u))); }
+  filter: blur(calc(16 * var(--u))); }
 .sc-sun.blinds::before { width: 120%; height: 120%; left: -20%; top: -18%;
   background: repeating-linear-gradient(180deg, var(--sc-lit) 0 calc(46 * var(--u)), transparent calc(46 * var(--u)) calc(92 * var(--u)));
   filter: blur(calc(9 * var(--u))); opacity: .85; }
 .sc-sun::after { content: ''; position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
-[data-style="screenshot"] > :not(.sc-sun) { position: relative; z-index: 1; }
+/* zero specificity, so a page can still place its own pieces with position: absolute */
+:where([data-style="screenshot"]) > :where(:not(.sc-sun)) { position: relative; z-index: 1; }
 
 /* The card: rounded, almost opaque, a soft wide shadow as if it floats off the wall */
 .sc-card { background: color-mix(in oklab, var(--sc-card) 84%, transparent); backdrop-filter: blur(calc(18 * var(--u)));
@@ -52,7 +53,7 @@
 /* Who is speaking: avatar, name, one line under it */
 .sc-head { display: flex; align-items: center; gap: calc(24 * var(--u)); }
 .sc-avatar { flex: none; width: calc(108 * var(--u)); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
-  background: var(--sc-card); box-shadow: 0 0 0 calc(5 * var(--u)) var(--sc-mark-2); }
+  background: color-mix(in oklab, white 92%, var(--light)); box-shadow: 0 0 0 calc(5 * var(--u)) var(--sc-mark-2); }
 .sc-avatar img { width: 62%; height: 62%; object-fit: contain; }
 .sc-avatar b { font-size: calc(52 * var(--u)); font-weight: 700; color: var(--primary); }
 .sc-avatar:has(img) b { display: none; }
@@ -63,7 +64,7 @@
 .sc-meta { font-size: calc(var(--size-s) * .9); color: var(--sc-soft); line-height: 1.3; margin-top: .15em; }
 
 /* The words. Sans by default; .sc-serif for an editorial voice */
-.sc-text { font-size: var(--size-m); font-weight: 500; line-height: 1.22; letter-spacing: -0.012em; text-wrap: pretty; }
+.sc-text { font-size: var(--size-m); font-weight: 500; line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
 .sc-serif { font-family: 'Fraunces', serif; font-variation-settings: 'opsz' 96; font-weight: 420; line-height: 1.18; letter-spacing: -0.004em; }
 .sc-serif em { font-style: italic; }
 /* Highlighter swiped over a phrase, as a person marks a screenshot; .alt for a second color */
@@ -76,7 +77,7 @@
 
 /* Chat: bubbles. .in sits left, .out sits right in the primary color */
 .sc-chat { display: flex; flex-direction: column; gap: calc(18 * var(--u)); }
-.sc-bubble { max-width: 82%; padding: .55em .8em; border-radius: 1.05em; font-size: var(--size-s); line-height: 1.3;
+.sc-bubble { max-width: 82%; text-wrap: balance; padding: .55em .8em; border-radius: 1.05em; font-size: var(--size-s); line-height: 1.3;
   background: color-mix(in oklab, var(--sc-card) 94%, transparent);
   box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) color-mix(in oklab, var(--dark) 12%, transparent); }
 .sc-bubble.in { align-self: flex-start; border-bottom-left-radius: .3em; }
@@ -110,4 +111,12 @@ document.fonts.ready.then(function () {
     return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
   const p = lum(cs.getPropertyValue('--primary')), a = lum(cs.getPropertyValue('--accent'));
   if (p > a) { main.style.setProperty('--sc-tint', 'var(--primary)'); main.style.setProperty('--sc-tint-2', 'var(--accent)'); }
+  /* A bubble hugs its longest line, as on a phone, instead of keeping the width it had before wrapping */
+  for (const b of main.querySelectorAll('.sc-bubble')) {
+    const r = document.createRange(); r.selectNodeContents(b);
+    const rs = [...r.getClientRects()]; if (!rs.length) continue;
+    const w = Math.max(...rs.map(x => x.right)) - Math.min(...rs.map(x => x.left));
+    const cs = getComputedStyle(b);
+    b.style.width = Math.ceil(w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 1) + 'px';
+  }
 });
