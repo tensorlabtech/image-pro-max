@@ -69,6 +69,11 @@ Let `L = images/<date>-<name>`.
 5. **Look at it:** `python3 S/scripts/check.py $L/image.png`. Fix every FAIL; look at each WARN. Open the PNG and look; if you can't view images, say so when you deliver. Then put it next to the style's example with `compare.py` and go through "Look before you deliver" in [`design.md`](design.md).
 6. **Deliver:** send the PNG (and PDF) with the style, the metaphor, and anything that is illustrative or uncertain. Don't post it yourself. When the user decides to use it, add a line to `images/log.md` (create it if needed) with: date, image, channel, style, layout, background, metaphor (one sentence), so the next image doesn't repeat it.
 
+## Backgrounds
+
+- Code-drawn backgrounds any style can use, in [`frame/backgrounds.js`](frame/backgrounds.js): window light, light through blinds, leaf shadows, paper, linen, rough plaster. They take the brand's colors.
+- When the user gives a photo, it can be the background: `<img class="bg-layer bg-photo" src="…">` crops it to the frame, `bg-soft` blurs it, a `bg-veil` layer keeps text readable.
+
 ## Changes after delivery
 
 | Request | Change |
@@ -92,7 +97,7 @@ Collect real images of the style (other people's images are for learning and com
 
 For example in a web chat, or on a machine without Chrome.
 
-- Write the HTML as above and fill the placeholders yourself: `{{FRAME_CSS}}` with the contents of `frame/frame.css` in a style block; the tag `<script src="{{STYLES}}/<style>/<style>.js">` with that file's contents in a script tag (the file inserts the style's CSS itself); add `:root{}` with the colors from `brand.json` (fill missing roles as `derive_colors` in `scripts/common.py` does, or use `brand/default`), `--on-primary`, `--on-accent`, `--font-main`, `--width`, `--height`, `--margin` (6% of the short side).
+- Write the HTML as above and fill the placeholders yourself: `{{FRAME_CSS}}` with the contents of `frame/frame.css` in a style block; the tag `<script src="{{STYLES}}/<style>/<style>.js">` with that file's contents in a script tag (the file inserts the style's CSS itself), and `{{FRAME}}/backgrounds.js` the same way if a background is used; add `:root{}` with the colors from `brand.json` (fill missing roles as `derive_colors` in `scripts/common.py` does, or use `brand/default`), `--on-primary`, `--on-accent`, `--font-main`, `--width`, `--height`, `--margin` (6% of the short side).
 - Logo: if you can read the logo file, embed the SVG as it is. On a dark background, embed it with the colors in `logo.white_version.to_white` changed to white and the strings in `remove` dropped. If you can't read it, say where the logo goes; don't redraw it. No logo in the brand: leave the logo out.
 - Icons: leave them out, or write the Solar icon name where one belongs.
 - If you have a way to show HTML (an artifact), show it; otherwise deliver the HTML file.

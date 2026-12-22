@@ -36,7 +36,7 @@ We kept post cards, chats and notes in one style: they share the same parts (pho
 
 [`screenshot.js`](screenshot.js):
 
-- `.sc-sun` window light on a wall, drawn in code (blurred window panes, a slant, grain); `.sc-sun.blinds` for slatted light. Move it with `--sc-sun-x`, `--sc-sun-y`, `--sc-sun-angle`. Set `--sc-wall` for another wall color.
+- The wall in window light comes from the shared backgrounds, [`frame/backgrounds.js`](../../frame/backgrounds.js): `<div class="bg-layer bg-sun"></div>` or `bg-blinds`, `bg-leaves`, `bg-plaster`. Set `--sc-wall` for another wall color.
 - `.sc-card` the post card; `.sc-head`, `.sc-avatar` (holds `{{SYMBOL}}` and a letter that shows when there is no logo), `.sc-name` (with a lighter `span`), `.sc-meta`.
 - `.sc-text` the words in the brand sans; add `.sc-serif` for a serif voice. `.sc-mark` and `.sc-mark.alt` highlighter strokes.
 - `.sc-actions` a row of quiet icons.

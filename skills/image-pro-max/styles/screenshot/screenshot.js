@@ -3,7 +3,7 @@
   const s = document.createElement('style');
   s.textContent = `
 /* Screenshot style (knowledge: styles/screenshot/notes.md). A phone-style card, chat or note sitting on a wall in
-   window light, a flat color or a dark screen. Use: <main class="frame" data-style="screenshot" style="--size-m:…; --size-s:…">. */
+   window light (a background from frame/backgrounds.js), a flat color or a dark screen. Use: <main class="frame" data-style="screenshot" style="--size-m:…; --size-s:…">. */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=block');
 
 [data-style="screenshot"] {
@@ -15,34 +15,15 @@
   --sc-mark: color-mix(in oklab, var(--sc-tint, var(--accent)) 55%, white);
   --sc-mark-2: color-mix(in oklab, var(--sc-tint-2, var(--primary)) 26%, white);
   --sc-radius: calc(44 * var(--u));
+  --wall: var(--sc-wall);
   background: var(--sc-wall);
   color: var(--sc-text);
   padding: var(--margin);
   display: flex; flex-direction: column; justify-content: center;
 }
 
-/* Window light on a wall: the wall in shade, the light coming through a window with its frame, blurred and slanted,
-   with a little grain so it reads as a photo. .sc-sun.blinds gives slatted light instead of window panes.
-   Move the light with --sc-sun-x, --sc-sun-y, --sc-sun-angle. */
-.sc-sun { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  --sc-lit: oklch(from var(--sc-wall) calc(l + .05) calc(c * 1.05 + .005) calc(h - 6));
-  --sc-shade: oklch(from var(--sc-wall) calc(l - .1) calc(c * 1.2 + .015) calc(h - 12));
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in oklab, var(--sc-shade) 55%, var(--sc-lit)), var(--sc-shade) 75%); }
-.sc-sun::before { content: ''; position: absolute;
-  left: var(--sc-sun-x, -14%); top: var(--sc-sun-y, -8%); width: 96%; height: 104%;
-  transform: rotate(var(--sc-sun-angle, -9deg)) skewX(-16deg);
-  background:
-    linear-gradient(90deg, transparent 48%, var(--sc-shade) 48%, var(--sc-shade) 52%, transparent 52%),
-    linear-gradient(180deg, transparent 31%, var(--sc-shade) 31%, var(--sc-shade) 35%, transparent 35%, transparent 64%, var(--sc-shade) 64%, var(--sc-shade) 68%, transparent 68%),
-    var(--sc-lit);
-  filter: blur(calc(16 * var(--u))); }
-.sc-sun.blinds::before { width: 120%; height: 120%; left: -20%; top: -18%;
-  background: repeating-linear-gradient(180deg, var(--sc-lit) 0 calc(46 * var(--u)), transparent calc(46 * var(--u)) calc(92 * var(--u)));
-  filter: blur(calc(9 * var(--u))); opacity: .85; }
-.sc-sun::after { content: ''; position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
 /* zero specificity, so a page can still place its own pieces with position: absolute */
-:where([data-style="screenshot"]) > :where(:not(.sc-sun)) { position: relative; z-index: 1; }
+:where([data-style="screenshot"]) > :where(:not(.bg-layer)) { position: relative; z-index: 1; }
 
 /* The card: rounded, almost opaque, a soft wide shadow as if it floats off the wall */
 .sc-card { background: color-mix(in oklab, var(--sc-card) 84%, transparent); backdrop-filter: blur(calc(18 * var(--u)));
