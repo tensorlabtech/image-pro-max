@@ -7,7 +7,7 @@ Learned from liquid-glass posters and type work on Behance (a lens over a line o
 ## Why it looks good
 
 - **Something to bend.** The best pieces put the glass over something flat, bold and regular: big type, stripes, a grid, a single shape. Lines that run straight outside and curve inside are what tell the eye "glass". Over an empty background the glass disappears.
-- **The rim does the work.** The middle is calm and a little magnified; the last part toward the edge squeezes and pulls the image outward, and red and blue separate there by a hair. That edge is where it looks real.
+- **The rim does the work.** The middle stays calm; toward the edge the picture squeezes, stretches and finally turns over, and red and blue separate there by a hair. That edge is where it looks real.
 - **Light on the edge.** A thin bright line along the rim, a soft highlight on the side facing the light, a slightly darker edge opposite, and a soft shadow under the glass on light grounds.
 - **Few pieces.** One big lens, one bar, or a small family of bubbles in different sizes. Lots of identical glass panels is the frosted "glassmorphism" look, which has become a cliché.
 - **Clear, not frosted.** The glass stays sharp and transparent. A blurred, milky panel on a purple gradient is a different and tired look.
@@ -17,7 +17,7 @@ Learned from liquid-glass posters and type work on Behance (a lens over a line o
 
 Stays: clear glass, a flat bold picture under it, bending strongest at the rim, a bright edge.
 
-Changes: the shape of the glass (circle, bubbles, a pill or a rounded slab), what lies under it (type, stripes, tiles, a brand shape), light or dark ground, how strongly it bends (`--gl-power`) and magnifies (`--gl-zoom`).
+Changes: the shape of the glass (a dome, bubbles, a pill or a rounded slab), what lies under it (type, stripes, a brand shape), light or dark ground, how thick it is and how wide its curved rim is.
 
 Text that must be read sits outside the glass, or the glass covers only part of it; reading through the rim is hard.
 
@@ -31,24 +31,29 @@ Text that must be read sits outside the glass, or the glass covers only part of 
 [`glass.js`](glass.js):
 
 - `.gl-under` the flat picture under the glass (fills the frame). Draw everything that should be bent in here.
-- `.gl-lens` a piece of glass, placed with `left`, `top`, `width`, `height`; round by default, give it a `border-radius` for a bar or a slab. `--gl-power` and `--gl-zoom` tune it. `.gl-dark` for glass on a dark ground.
+- `.gl-lens` a piece of glass, placed with `left`, `top`, `width`, `height`; a dome by default, give it a `border-radius` for a pill or a slab (flat top, curved rim, like Apple's Liquid Glass). `--gl-depth`, `--gl-bezel`, `--gl-ior`, `--gl-disp` tune it; `--gl-zoom` adds a magnifier.
 - `.gl-top` the layer above the glass for text and the logo, which stay sharp. `.gl-title`, `.gl-small`.
 - Set `--gl-bg` on the frame for the ground color.
 
-How it works: each lens gets a copy of `.gl-under` lined up with the original and seen through an SVG displacement map drawn for its shape; red, green and blue are bent by slightly different amounts for the fringe. It needs Chrome, which the render script uses.
+How it works, as in kube.io's write-up on Liquid Glass in the browser: the glass surface is a squircle profile across its rim; for each point a ray straight down is bent by Snell's law (index about 1.5) and lands on the picture shifted toward the inside. That shift becomes an SVG displacement map, one each for red, green and blue with slightly different indices (the color fringe), and a rim light is drawn where the edge faces the light. Each lens shows a copy of `.gl-under` through that filter. It needs Chrome, which the render script uses; no library is loaded.
 
 ## Examples
 
-- [`examples/slab.html`](examples/slab.html): a thick glass bar across blue stripes, bending them at its rounded ends; "Look at what sits between your tools."
+- [`examples/lens.html`](examples/lens.html): a glass dome on the three-line headline "The tools work. The gaps don't.", calm in the middle, warped at the rim.
 
 Other images made while building the style (description only):
 
-- A lens over a row of four app-like tiles, magnifying the space between two of them; "The time goes between the tools."
 - Four bubbles of different sizes over a blue disc crossed by a yellow bar, on navy; "Same data, a clearer look."
-- The stripes and bar with a Vietnamese line, "Nhìn rõ chỗ hở giữa các công cụ", to check the diacritics.
+- A pill of glass across blue stripes, flat in the middle, bending the stripes at its round ends, with a Vietnamese line, "Nhìn rõ chỗ hở giữa các công cụ".
+
+## Learned from feedback
+
+- The first version drew the bend by hand (magnify the middle, push the rim outward) and looked broken: jagged corners, sharp folds, little sense of thickness. Working out the bend from a real surface profile with Snell's law fixed it.
 
 ## Sources
 
 - Behance: Cuong Nguyen, "OCT_2X26 | Motion Posters" (a lens over a line of type); "Liquid Glass Texture Pack" cover (glass rings over big type); Ben Fearnley, "Type & Distortion" (bubbles over a bold glyph); Sandy X, "Liquid Glass" (rings over a gradient).
 - Apple Newsroom, June 2025, "Apple introduces a delightful and elegant new software design": Liquid Glass reflects and refracts its surroundings, reacts to movement with specular highlights.
+- kube.io, "Liquid Glass in the Browser: Refraction with CSS and SVG": surface profiles (convex circle, squircle), Snell's law, displacement and specular maps.
 - ekino, "Liquid glass in CSS and SVG" (Medium): building refraction with an SVG displacement map.
+- Codrops, "Creating the Effect of Transparent Glass and Plastic in Three.js": the 3D route (transmission, thickness, IOR, environment map); not used here because it would need a library and a 3D scene for text.

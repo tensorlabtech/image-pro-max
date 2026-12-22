@@ -16,21 +16,16 @@
 .gl-title { font-size: var(--size-m); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; }
 .gl-small { font-size: var(--size-s); line-height: 1.35; }
 
-/* The glass: a circle by default; give it a border-radius for a slab or a pill. --gl-power bends more or less (default 1),
-   --gl-zoom magnifies the middle (default 1.25). The rim light and the shadow are drawn on top. */
+/* The glass: a circle by default (a dome lens); give it a border-radius for a slab or a pill (flat top, curved rim).
+   Tune with --gl-ior (1.5), --gl-depth (how thick, default .3 of the short side for a dome, .25 for a slab),
+   --gl-bezel (how wide the curved rim is), --gl-disp (color split, default .02), --gl-zoom (extra magnifier, default 1).
+   The refraction, the color fringe and the rim light are computed in glass.js; only the soft shadow is CSS. */
 .gl-lens { position: absolute; z-index: 2; border-radius: 50%; overflow: hidden; isolation: isolate;
-  box-shadow: 0 calc(var(--height) * .03) calc(var(--height) * .05) color-mix(in oklab, var(--dark) 22%, transparent); }
+  box-shadow: 0 calc(var(--height) * .025) calc(var(--height) * .05) color-mix(in oklab, var(--dark) 20%, transparent); }
 .gl-lens > .gl-view { position: absolute; inset: 0; overflow: hidden; background: var(--gl-bg); }
 .gl-lens > .gl-view > .gl-under { inset: auto; }
 .gl-lens::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, white 70%, transparent),
-              inset 3px 4px 2px -1px color-mix(in oklab, white 85%, transparent),
-              inset -6px -8px 14px -6px color-mix(in oklab, var(--dark) 30%, transparent),
-              inset 0 0 calc(var(--gl-edge, 30px) * 1.2) color-mix(in oklab, white 18%, transparent);
-  background: radial-gradient(60% 45% at 30% 18%, color-mix(in oklab, white 28%, transparent), transparent 70%); }
-.gl-lens.gl-dark::after { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, white 55%, transparent),
-              inset 3px 4px 2px -1px color-mix(in oklab, white 75%, transparent),
-              inset -6px -8px 14px -6px color-mix(in oklab, black 50%, transparent); }
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, white 45%, transparent); }
 `;
   const l = [...document.querySelectorAll('link[rel=stylesheet]')].pop();
   if (l) l.after(s); else document.head.prepend(s);
@@ -49,59 +44,70 @@ document.fonts.ready.then(function () {
   const box = main.getBoundingClientRect();
   [...main.querySelectorAll('.gl-lens')].forEach(function (lens, i) {
     const r = lens.getBoundingClientRect();
-    const W = Math.round(r.width), H = Math.round(r.height);
-    const cs = getComputedStyle(lens);
-    const power = parseFloat(cs.getPropertyValue('--gl-power')) || 1;
-    const zoom = parseFloat(cs.getPropertyValue('--gl-zoom')) || 1.25;
-    const rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, W / 2, H / 2);
-    const round = cs.borderTopLeftRadius.trim().endsWith('%') && parseFloat(cs.borderTopLeftRadius) >= 50;
-    const edge = Math.min(W, H) * (round ? .5 : .22);
-    lens.style.setProperty('--gl-edge', Math.round(edge * .4) + 'px');
-    /* The map: for each point, where to look. Middle: closer to the centre (magnified). Near the rim: further out,
-       the way thick glass bends at its edge. The copy under the glass is drawn wider than the glass by M on every
-       side, so what the rim reaches for is really there. */
-    const bendMax = edge * 1.05 * power, M = Math.ceil(bendMax + 4), VW = W + 2 * M, VH = H + 2 * M;
-    const N = 2, cw = VW * N, chh = VH * N, dx = new Float32Array(cw * chh), dy = new Float32Array(cw * chh);
-    const sdf = function (x, y) { /* distance inside the glass shape (a rounded rectangle), positive inside */
-      const qx = Math.abs(x - W / 2) - (W / 2 - rad), qy = Math.abs(y - H / 2) - (H / 2 - rad);
-      return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad);
+    const W = Math.round(r.width), H = Math.round(r.height), S0 = Math.min(W, H);
+    const cs = getComputedStyle(lens), num = (k, d) => { const v = parseFloat(cs.getPropertyValue(k)); return isNaN(v) ? d : v; };
+    const br = cs.borderTopLeftRadius.trim().split(' ')[0];
+    const rad = Math.min(br.endsWith('%') ? parseFloat(br) / 100 * S0 : (parseFloat(br) || 0), W / 2, H / 2);
+    const dome = rad >= S0 / 2 - 1 && Math.abs(W - H) < 2;
+    const ior = num('--gl-ior', 1.5), disp = num('--gl-disp', .02), zoom = num('--gl-zoom', 1);
+    const T = S0 * num('--gl-depth', dome ? .3 : .25);              /* thickness at the top of the glass */
+    const bezel = S0 / 2 * num('--gl-bezel', dome ? .8 : .55);         /* width of the curved rim */
+    /* Surface: a squircle profile across the rim (0 at the edge, flat inside), as in kube.io's write-up.
+       A ray straight down meets the surface, bends by Snell's law, and lands on the picture below shifted toward
+       the inside; red, green and blue use slightly different indices, so they land apart at the rim. */
+    const prof = u => Math.pow(1 - Math.pow(1 - u, 4), .25);
+    const sdf = (x, y) => { const qx = Math.abs(x - W / 2) - (W / 2 - rad), qy = Math.abs(y - H / 2) - (H / 2 - rad);
+      return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad); };
+    const shift = (d, n) => {                                         /* inward shift in px at depth d from the edge */
+      const u = Math.min(1, Math.max(1e-4, d / bezel));
+      if (u >= 1) return 0;
+      const e = 1e-3, slope = T * (prof(Math.min(1, u + e)) - prof(Math.max(0, u - e))) / (2 * e) / bezel;
+      const t1 = Math.atan(slope), t2 = Math.asin(Math.sin(t1) / n);
+      return (T * .35 + T * prof(u)) * Math.tan(t1 - t2);
     };
-    let maxOff = 1;
+    const M = Math.ceil(T * 1.4 + 6), VW = W + 2 * M, VH = H + 2 * M, N = 2, cw = VW * N, chh = VH * N;
+    const ns = [ior - disp, ior, ior + disp], maps = [0, 1, 2].map(() => new Float32Array(cw * chh * 2)), maxs = [1, 1, 1];
+    const spec = new Float32Array(cw * chh), L = [-.6, -.8];
     for (let py = 0; py < chh; py++) for (let px = 0; px < cw; px++) {
-      const x = px / N - M, y = py / N - M, k = py * cw + px, inside = sdf(x, y);
-      if (inside <= 0) continue;
-      const t = Math.max(0, 1 - inside / edge);                    /* 0 deep inside, 1 at the rim */
+      const x = px / N - M, y = py / N - M, k = py * cw + px, d = sdf(x, y);
+      if (d <= 0) continue;
       const ex = sdf(x + .5, y) - sdf(x - .5, y), ey = sdf(x, y + .5) - sdf(x, y - .5);
-      const len = Math.hypot(ex, ey) || 1, nx = -ex / len, ny = -ey / len; /* outward normal */
-      const bend = Math.pow(t, 3) * bendMax;
-      dx[k] = nx * bend - (x - W / 2) * (1 - 1 / zoom);
-      dy[k] = ny * bend - (y - H / 2) * (1 - 1 / zoom);
-      maxOff = Math.max(maxOff, Math.abs(dx[k]), Math.abs(dy[k]));
+      const len = Math.hypot(ex, ey) || 1, nx = -ex / len, ny = -ey / len;    /* outward direction */
+      for (let c = 0; c < 3; c++) {
+        const m = shift(d, ns[c]);
+        maps[c][k * 2] = -nx * m; maps[c][k * 2 + 1] = -ny * m;
+        maxs[c] = Math.max(maxs[c], m);
+      }
+      /* rim light: bright where the rim faces the light, fainter on the far side, only near the edge */
+      const u = Math.min(1, d / bezel), edgeF = Math.pow(1 - u, 6), f = nx * L[0] + ny * L[1];
+      spec[k] = Math.min(1, edgeF * (Math.max(0, f) * 1.1 + Math.max(0, -f) * .45) + Math.pow(Math.max(0, 1 - d / 1.6), 2) * .5);
     }
-    const c = document.createElement('canvas'); c.width = cw; c.height = chh;
-    const g = c.getContext('2d'), img = g.createImageData(cw, chh), d = img.data;
-    for (let k = 0; k < cw * chh; k++) {
-      d[k * 4] = 128 + dx[k] / maxOff * 127; d[k * 4 + 1] = 128 + dy[k] / maxOff * 127; d[k * 4 + 2] = 128; d[k * 4 + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    const id = 'gl-f' + i, S = maxOff * 2;
-    const f = document.createElementNS(NS, 'filter');
+    const toURL = (fill) => { const c = document.createElement('canvas'); c.width = cw; c.height = chh;
+      const g = c.getContext('2d'), im = g.createImageData(cw, chh); fill(im.data); g.putImageData(im, 0, 0); return c.toDataURL(); };
+    const mapURL = c => toURL(dd => { const a = maps[c], mx = maxs[c];
+      for (let k = 0; k < cw * chh; k++) { dd[k * 4] = 128 + a[k * 2] / mx * 127; dd[k * 4 + 1] = 128 + a[k * 2 + 1] / mx * 127; dd[k * 4 + 2] = 128; dd[k * 4 + 3] = 255; } });
+    const specURL = toURL(dd => { for (let k = 0; k < cw * chh; k++) { dd[k * 4] = dd[k * 4 + 1] = dd[k * 4 + 2] = 255; dd[k * 4 + 3] = spec[k] * 235; } });
+    const id = 'gl-f' + i, f = document.createElementNS(NS, 'filter');
     f.setAttribute('id', id); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
     f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', VW); f.setAttribute('height', VH);
     f.setAttribute('color-interpolation-filters', 'sRGB');
+    const img = (u, name) => `<feImage href="${u}" x="0" y="0" width="${VW}" height="${VH}" preserveAspectRatio="none" result="${name}"/>`;
     const ch = (m, name) => `<feColorMatrix in="SourceGraphic" type="matrix" values="${m} 0 0 0 1 0" result="${name}"/>`;
-    const dm = (inp, sc, name) => `<feDisplacementMap in="${inp}" in2="map" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="${name}"/>`;
-    f.innerHTML = `<feImage href="${c.toDataURL()}" x="0" y="0" width="${VW}" height="${VH}" preserveAspectRatio="none" result="map"/>`
+    const dm = (inp, map, sc, name) => `<feDisplacementMap in="${inp}" in2="${map}" scale="${2 * sc}" xChannelSelector="R" yChannelSelector="G" result="${name}"/>`;
+    f.innerHTML = img(mapURL(0), 'm0') + img(mapURL(1), 'm1') + img(mapURL(2), 'm2') + img(specURL, 'spec')
       + ch('1 0 0 0 0  0 0 0 0 0  0 0 0 0 0 ', 'r') + ch('0 0 0 0 0  0 1 0 0 0  0 0 0 0 0 ', 'g') + ch('0 0 0 0 0  0 0 0 0 0  0 0 1 0 0 ', 'b')
-      + dm("r", S * .95, "rd") + dm('g', S, 'gd') + dm("b", S * 1.06, "bd")
-      + '<feBlend in="rd" in2="gd" mode="screen" result="rg"/><feBlend in="rg" in2="bd" mode="screen"/>';
+      + dm('r', 'm0', maxs[0], 'rd') + dm('g', 'm1', maxs[1], 'gd') + dm('b', 'm2', maxs[2], 'bd')
+      + '<feBlend in="rd" in2="gd" mode="screen" result="rg"/><feBlend in="rg" in2="bd" mode="screen" result="refr"/>'
+      + '<feGaussianBlur in="refr" stdDeviation=".3" result="soft"/><feComposite in="spec" in2="soft" operator="over"/>';
     defs.appendChild(f);
     const view = document.createElement('div'); view.className = 'gl-view';
     view.style.inset = (-M) + 'px';
     const copy = under.cloneNode(true);
     copy.removeAttribute('id'); copy.dataset.copy = ''; copy.setAttribute('aria-hidden', 'true');
     copy.style.width = box.width + 'px'; copy.style.height = box.height + 'px';
-    copy.style.left = (box.left - r.left + M) + 'px'; copy.style.top = (box.top - r.top + M) + 'px';
+    const cx = box.left - r.left + M, cy = box.top - r.top + M;
+    copy.style.left = cx + 'px'; copy.style.top = cy + 'px';
+    if (zoom !== 1) { copy.style.transformOrigin = (M + W / 2 - cx) + 'px ' + (M + H / 2 - cy) + 'px'; copy.style.transform = 'scale(' + zoom + ')'; }
     view.appendChild(copy); view.style.filter = `url(#${id})`;
     lens.prepend(view);
   });
