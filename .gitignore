@@ -9,3 +9,4 @@ _logo_*.svg
 _bieu_tuong_*.svg
 *.dung.json
 *.kiem.md
+/tests/node_modules/
