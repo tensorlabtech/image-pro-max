@@ -15,11 +15,16 @@ jobs:
           python-version: "3.12"
       - name: Cài Pillow
         run: python -m pip install pillow
-      - name: Kiểm có Chrome
-        run: google-chrome --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # Chrome headless shell: khung nhìn đúng bằng --window-size, nên phép đo chữ tràn khung khớp với khổ ảnh.
+      - name: Cài Chrome headless shell
+        run: |
+          duong=$(npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/chrome" | tail -n 1 | awk '{print $2}')
+          "$duong" --version
+          echo "CHROME=$duong" >> "$GITHUB_ENV"
       - name: Dựng 21 ví dụ và chạy máy kiểm
-        env:
-          CHROME: google-chrome
         run: bash tests/dung-vi-du.sh
       - name: Lưu ảnh đã dựng
         if: always()
