@@ -21,6 +21,9 @@ jobs:
       # Screenshots with Puppeteer: the viewport is exactly the image size, so the overflow measurement matches the image.
       - name: Install Puppeteer
         run: npm install --prefix tests --no-save --no-package-lock puppeteer
+      # Some examples use icons from the Solar set, which is fetched once per machine.
+      - name: Fetch the Solar icon set
+        run: mkdir -p ~/.image-pro-max/solar && cd ~/.image-pro-max/solar && npm pack @iconify-json/solar && tar -xzf iconify-json-solar-*.tgz
       - name: Render the examples and run the checker
         env:
           CHROME_SHOT: node ${{ github.workspace }}/tests/shot.mjs {url} {out} {w} {h} {s}
