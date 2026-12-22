@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Glass · slab over stripes: a thick glass bar lies across even stripes in the primary color and bends them at its
+     rounded ends; the line sits above, sharp. Metaphor: each stripe is a tool, the glass shows what sits between them.
+     Format square 1080×1080. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{FRAME_CSS}}">
+<script src="{{STYLES}}/glass/glass.js"></script>
+<style>
+  .stripes { position: absolute; left: 0; right: 0; top: 380px; height: 560px;
+    background: repeating-linear-gradient(90deg, var(--primary) 0 48px, transparent 48px 96px); }
+  .gl-lens { left: 90px; top: 520px; width: 900px; height: 280px; border-radius: 140px; --gl-zoom: 1.15; }
+  .gl-top { display: flex; flex-direction: column; }
+  .gl-top img { height: 44px; align-self: flex-start; }
+  .gl-title { margin-top: 64px; }
+</style>
+</head>
+<body>
+<main class="frame" data-style="glass" style="--size-m:76px; --size-s:30px">
+  <div class="gl-under"><div class="stripes"></div></div>
+  <div class="gl-lens"></div>
+  <div class="gl-top"><img src="{{LOGO}}" alt="TensorLab"><h1 class="gl-title">Look at what sits<br>between your tools.</h1></div>
+</main>
+</body>
+</html>

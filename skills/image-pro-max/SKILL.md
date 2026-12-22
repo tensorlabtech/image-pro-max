@@ -46,6 +46,7 @@ Each style has a preview made in that style (`styles/<style>/preview.png`).
 | [Code pattern](styles/code-pattern/notes.md) | ![Code pattern](styles/code-pattern/preview.png) | Data, process, order and chaos; a backdrop for a short line |
 | [Paper layers](styles/paper-layers/notes.md) | ![Paper layers](styles/paper-layers/preview.png) | Layers, going deeper step by step, stages, the depth of a problem |
 | [Screenshot](styles/screenshot/notes.md) | ![Screenshot](styles/screenshot/preview.png) | An opinion in a sentence or two, a question and its answer, a short note; reads like a person, not an ad |
+| [Glass](styles/glass/notes.md) | ![Glass](styles/glass/preview.png) | "Look closer", seeing something clearly, one detail that matters; AI and software topics |
 
 When you add a style, add a row here with its preview.
 

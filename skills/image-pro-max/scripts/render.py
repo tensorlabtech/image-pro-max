@@ -109,7 +109,7 @@ def main():
 
 MEASURE_JS = """<script>document.fonts.ready.then(()=>{const W=__W__,H=__H__;let min=1e9,minText='',over=[],words=[],tight=[],heavy=[];
 for(const el of document.body.querySelectorAll('*')){const t=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
-if(!t)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
+if(!t||el.closest('[data-copy]'))continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
 const f=parseFloat(cs.fontSize);if(f<min){min=f;minText=t.slice(0,40);}
 const r=el.getBoundingClientRect();if(!el.closest('.bleed')&&(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1))over.push(t.slice(0,40));
 words.push(t);
@@ -121,7 +121,7 @@ const res={logos:logos,largest_icon:Math.round(icon),smallest_text_px:min,smalle
 const sw=document.querySelector('[data-style]');if(sw){const cs=getComputedStyle(sw),r0=sw.getBoundingClientRect(),pl=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||0;
 const tr=cs.gridTemplateColumns.split(' ').map(parseFloat);let x=r0.left+pl,starts=[],ends=[];for(const w of tr){starts.push(x);ends.push(x+w);x+=w+g;}
 const sizes=new Set(),weights=new Set(),centered=[],offgrid=[];
-for(const el of sw.querySelectorAll('*')){if(el.closest("svg"))continue;const t=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(!t)continue;let o=el;while(o.parentElement&&o.parentElement!==sw)o=o.parentElement;
+for(const el of sw.querySelectorAll('*')){if(el.closest("svg")||el.closest('[data-copy]'))continue;const t=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(!t)continue;let o=el;while(o.parentElement&&o.parentElement!==sw)o=o.parentElement;
 const c=getComputedStyle(el);sizes.add(Math.round(parseFloat(c.fontSize)));weights.add(c.fontWeight);if(el.closest('.bleed,.rotated'))continue;
 if(c.textAlign==='center'||c.textAlign==='justify')centered.push(t.slice(0,30));
 if(c.display!=='inline'){const r=o.getBoundingClientRect();if(!starts.some(v=>Math.abs(v-r.left)<=2)&&!ends.some(v=>Math.abs(v-r.right)<=2))offgrid.push(t.slice(0,30)+' (x='+Math.round(r.left)+')');}}
