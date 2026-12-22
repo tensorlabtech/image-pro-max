@@ -1,0 +1,33 @@
+name: Check the examples
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # Screenshots with Puppeteer: the viewport is exactly the image size, so the overflow measurement matches the image.
+      - name: Install Puppeteer
+        run: npm install --prefix tests --no-save --no-package-lock puppeteer
+      - name: Render the examples and run the checker
+        env:
+          CHROME_SHOT: node ${{ github.workspace }}/tests/shot.mjs {url} {out} {w} {h} {s}
+        run: bash tests/render-examples.sh
+      - name: Save the rendered images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: example-images
+          path: results/*/image.png

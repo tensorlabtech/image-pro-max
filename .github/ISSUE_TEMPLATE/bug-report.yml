@@ -1,0 +1,31 @@
+name: Bug report
+description: An image renders wrong, the checker gives a false alarm, installation fails
+title: "[Bug] "
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw. Drag images here if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: The prompt or HTML file that caused it
+      description: Paste what you typed to the AI, or the HTML and the command you ran.
+  - type: input
+    id: style
+    attributes:
+      label: Style and format
+      placeholder: swiss, square
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      placeholder: macOS 15, Chrome 140, Python 3.12, Claude Code
+  - type: textarea
+    id: output
+    attributes:
+      label: Output from render.py or check.py
+      render: text

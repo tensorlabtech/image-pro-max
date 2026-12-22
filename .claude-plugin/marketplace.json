@@ -1,7 +1,13 @@
 {
-  "name": "lam-anh",
-  "owner": { "name": "TensorLab" },
+  "name": "image-pro-max",
+  "owner": {
+    "name": "TensorLab"
+  },
   "plugins": [
-    { "name": "lam-anh", "source": "./", "description": "Làm ảnh tĩnh bằng code theo nhiều style đồ hoạ." }
+    {
+      "name": "image-pro-max",
+      "source": "./",
+      "description": "Still images built in code, in many graphic styles."
+    }
   ]
 }

@@ -1,65 +1,65 @@
-# Đóng góp cho Làm ảnh
+# Contributing to Image Pro Max
 
-Cảm ơn bạn đã muốn góp một tay. Style mới, sửa lỗi, thêm ví dụ, sửa chữ trong tài liệu đều được.
+Thanks for wanting to lend a hand. New styles, bug fixes, new examples and fixes to the docs are all welcome.
 
-- **Báo lỗi hay gợi ý style:** mở một issue, có mẫu sẵn.
-- **Sửa nhỏ:** gửi thẳng pull request.
-- **Style mới hay thay đổi lớn:** nên mở issue trước để bàn hướng, đỡ phải làm lại.
+- **Bug reports and style ideas:** open an issue; there are templates for both.
+- **Small fixes:** send a pull request straight away.
+- **A new style or a big change:** best to open an issue first so we can agree on the direction and save you rework.
 
-## Chuẩn bị máy
+## Set up
 
-Cần Google Chrome, Python 3 có Pillow và mạng để tải font từ Google Fonts.
+You need Google Chrome, Python 3 with Pillow, and a network connection to load fonts from Google Fonts.
 
 ```
-git clone https://github.com/<tài-khoản-của-bạn>/lam-anh.git
-cd lam-anh
+git clone https://github.com/<your-account>/image-pro-max.git
+cd image-pro-max
 python3 -m pip install --user pillow
-bash tests/dung-vi-du.sh
+bash tests/render-examples.sh
 ```
 
-Lệnh cuối dựng lại mọi ví dụ rồi chạy máy kiểm. Ảnh ra ở `ket-qua/`.
+The last command re-renders every example and runs the checker on it. The images go to `results/`.
 
-## Thêm một style
+## Add a style
 
-Mỗi style là một thư mục `skills/lam-anh/phong-cach/<style>/`:
+Each style is a folder `skills/image-pro-max/styles/<style>/`:
 
-| File | Là gì |
+| File | What it is |
 | --- | --- |
-| `luat.md` | Điều rút ra từ ảnh thật: vì sao style này đẹp, hợp khi nào, nguồn |
-| `<style>.js` | Bộ dựng: CSS và phần vẽ trong một file |
-| `vi-du/<tên>.html` | Một ví dụ dựng bằng bộ dựng đó |
-| `gioi-thieu.png` | Ảnh giới thiệu, dựng bằng chính style |
+| `notes.md` | What was learned from real images: why the style looks good, when it fits, sources |
+| `<style>.js` | The builder: CSS and drawing code in one file |
+| `examples/<name>.html` | One example built with that builder |
+| `preview.png` | The preview image, made in the style itself |
 
-Các bước:
+Steps:
 
-1. Gom ảnh thật của style và xem vì sao chúng đẹp. [`swiss/luat.md`](skills/lam-anh/phong-cach/swiss/luat.md) là một ghi chú để tham khảo.
-2. Viết bộ dựng và ví dụ, rồi dựng thử:
-
-   ```
-   mkdir -p anh/thu
-   cp skills/lam-anh/phong-cach/<style>/vi-du/<tên>.html anh/thu/anh.html
-   python3 skills/lam-anh/scripts/dung.py anh/thu/anh.html --kho vuong
-   python3 skills/lam-anh/scripts/kiem.py anh/thu/anh.png
-   ```
-
-3. Đặt ảnh của bạn cạnh ảnh các style đã có. Trông na ná một style nào thì style mới chưa đủ riêng:
+1. Collect real images of the style and work out why they look good. [`swiss/notes.md`](skills/image-pro-max/styles/swiss/notes.md) is a note you can use as a reference.
+2. Write the builder and an example, then render it:
 
    ```
-   python3 skills/lam-anh/scripts/ghep.py anh/thu/anh.png skills/lam-anh/phong-cach/swiss/gioi-thieu.png --ra anh/thu/so.png
+   mkdir -p images/test
+   cp skills/image-pro-max/styles/<style>/examples/<name>.html images/test/image.html
+   python3 skills/image-pro-max/scripts/render.py images/test/image.html --format square
+   python3 skills/image-pro-max/scripts/check.py images/test/image.png
    ```
 
-4. Thêm style vào bảng trong `skills/lam-anh/SKILL.md`, bảng ảnh trong `README.md`, và một dòng `<style> <tên ví dụ> <khổ>` trong `tests/vi-du.txt`.
+3. Put your image next to the existing styles. If it looks like one of them, the new style isn't distinct enough yet:
 
-## Gửi pull request
+   ```
+   python3 skills/image-pro-max/scripts/compare.py images/test/image.png skills/image-pro-max/styles/swiss/preview.png --out images/test/compare.png
+   ```
 
-1. Fork repo, tạo nhánh mới, sửa trên nhánh đó.
-2. Chạy `bash tests/dung-vi-du.sh`. Có dòng TRƯỢT hay LỖI DỰNG thì sửa trước khi gửi.
-3. Mở pull request, kèm ảnh trước và sau nếu thay đổi làm ảnh khác đi.
+4. Add the style to the table in `skills/image-pro-max/SKILL.md`, to the image table in `README.md`, and add a line `<style> <example name> <format>` to `tests/examples.txt`.
 
-Máy kiểm chỉ bắt lỗi kỹ thuật như chữ nhỏ hay chữ tràn khung. Ảnh có đẹp không, ẩn dụ có hay không thì người xem góp ý trong pull request.
+## Send a pull request
 
-## Ảnh, font và logo
+1. Fork the repo, create a new branch and make your changes there.
+2. Run `bash tests/render-examples.sh`. If any line says FAIL or NO RENDER, fix it before sending.
+3. Open a pull request, with before and after images if your change makes an image look different.
 
-- Ảnh sưu tầm của người khác chỉ dùng để học. Ghi nguồn trong `luat.md`, đừng đưa file ảnh vào repo.
-- Phần bạn gửi được phát hành theo [giấy phép MIT](LICENSE) như cả repo.
-- Tên và logo TensorLab trong thương hiệu mẫu không thuộc giấy phép MIT.
+The checker only catches technical problems, like text that is too small or runs outside the frame. Whether an image looks good and whether its metaphor works is for reviewers to comment on in the pull request.
+
+## Images, fonts and logos
+
+- Images collected from other people are for learning only. Credit the source in `notes.md`; don't add the image files to the repo.
+- What you contribute is released under the [MIT license](LICENSE), like the rest of the repo.
+- The TensorLab name and logo in the sample brand are not covered by the MIT license.

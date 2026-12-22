@@ -1,12 +1,12 @@
 {
-  "name": "lam-anh",
+  "name": "image-pro-max",
   "version": "1.0.0",
-  "description": "Làm ảnh tĩnh bằng code theo nhiều style đồ hoạ, màu, font và logo lấy từ một file cấu hình thương hiệu.",
+  "description": "Still images built in code, in many graphic styles. Colors, font and logo come from a small brand file; works with no brand at all.",
   "keywords": ["image", "poster", "social", "design", "vietnamese"],
   "skills": "./skills",
   "interface": {
-    "displayName": "Làm ảnh",
-    "shortDescription": "Ảnh tĩnh bằng code theo nhiều style đồ hoạ",
+    "displayName": "Image Pro Max",
+    "shortDescription": "Still images in code, in many graphic styles",
     "developerName": "TensorLab",
     "category": "Design"
   }

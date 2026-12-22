@@ -1,6 +1,8 @@
 {
-  "name": "lam-anh",
-  "description": "Làm ảnh tĩnh bằng code theo nhiều style đồ hoạ, màu, font và logo lấy từ một file cấu hình thương hiệu.",
+  "name": "image-pro-max",
+  "description": "Still images built in code, in many graphic styles. Colors, font and logo come from a small brand file; works with no brand at all.",
   "version": "1.0.0",
-  "author": { "name": "TensorLab" }
+  "author": {
+    "name": "TensorLab"
+  }
 }

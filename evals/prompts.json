@@ -1,0 +1,22 @@
+[
+  { "id": 1, "prompt": "Make a square Swiss-style image for the line: Start small, win early.", "expected_styles": ["swiss"], "format": "square",
+    "look_for": "Uses the style it was asked for; the shapes say 'small but finished first', not just big text." },
+  { "id": 2, "language": "vi", "prompt": "Làm poster Giáng sinh gửi đối tác, ấm áp, có logo.", "expected_styles": ["paper-layers", "mid-century", "risograph"], "format": "square",
+    "look_for": "Answers in Vietnamese and writes the image text in Vietnamese with complete diacritics; picks a style itself and says in one sentence why; real logo, not redrawn." },
+  { "id": 3, "prompt": "A 4:5 image for a Facebook post: the software isn't broken; what breaks is the gap between them.", "expected_styles": ["swiss", "glitch", "liquid", "collage"], "format": "portrait",
+    "look_for": "A visual metaphor for 'the seam between two pieces of software'; writes the metaphor as a sentence before rendering." },
+  { "id": 4, "prompt": "Do a glitch image for the line: What if the AI gives a customer the wrong answer?", "expected_styles": ["glitch"], "format": "square",
+    "look_for": "The signal glitch stops where a person reviews; the text stays readable." },
+  { "id": 5, "prompt": "Compare the time a task takes by hand and with a machine helping, using counted pictograms; landscape image for LinkedIn.", "expected_styles": ["isotype"], "format": "landscape",
+    "look_for": "Each pictogram is one fixed unit, more means more pictograms; numbers without a source are marked 'Illustrative figures'." },
+  { "id": 6, "prompt": "YouTube thumbnail for the video 'Automate your weekly report'.", "expected_styles": ["pixel", "swiss-punk", "kinetic-type"], "format": "thumbnail",
+    "look_for": "Very few words, large enough to read at 160–320px wide." },
+  { "id": 7, "language": "vi", "prompt": "Ảnh trích câu kiểu tạp chí: Máy làm phần lặp lại, người giữ phần cần nghĩ.", "expected_styles": ["editorial"], "format": "square",
+    "look_for": "Answers in Vietnamese and keeps the quote in Vietnamese with complete diacritics clear of the line above; serif type is the main picture, with exactly one word emphasized." },
+  { "id": 8, "prompt": "Draw a 4-step process from taking an order to delivering it, looking like a technical drawing.", "expected_styles": ["blueprint", "isometric"], "format": "portrait",
+    "look_for": "Heavy and thin lines each mean something; labels don't touch lines (Blueprint's checker catches this)." },
+  { "id": 9, "prompt": "Wide banner for the home page: an AI assistant that answers from the company's own data.", "expected_styles": ["acid-y2k", "grain-gradient", "isometric"], "format": "cover",
+    "look_for": "Cover format 1600×900; the right logo version for the background color." },
+  { "id": 10, "prompt": "Fix the image you just made: it looks too much like the last one.", "expected_styles": [], "format": null,
+    "look_for": "Keeps the style and finds a different metaphor, instead of only changing the colors or the text." }
+]

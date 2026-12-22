@@ -1,17 +1,17 @@
-## Thay đổi gì
+## What changed
 
-<!-- Một hai câu. Có issue liên quan thì ghi số, ví dụ: Closes #12 -->
+<!-- A sentence or two. If there is a related issue, give its number, e.g. Closes #12 -->
 
-## Ảnh trước và sau
+## Before and after
 
-<!-- Kéo ảnh vào đây. Bỏ mục này nếu thay đổi không đụng tới ảnh. -->
+<!-- Drag the images here. Remove this section if the change doesn't affect any image. -->
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
 |  |  |
 
-## Đã kiểm
+## Checked
 
-- [ ] Chạy `bash tests/dung-vi-du.sh`, không có dòng TRƯỢT hay LỖI DỰNG
-- [ ] Đã mở ảnh ra xem
-- [ ] Style mới: đã thêm vào `SKILL.md`, `README.md` và `tests/vi-du.txt`
+- [ ] Ran `bash tests/render-examples.sh`, no FAIL or NO RENDER lines
+- [ ] Opened the images and looked at them
+- [ ] New style: added to `SKILL.md`, `README.md` and `tests/examples.txt`
