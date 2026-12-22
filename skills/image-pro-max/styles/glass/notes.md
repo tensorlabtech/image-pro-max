@@ -19,7 +19,7 @@ Stays: clear glass, a flat bold picture under it, bending strongest at the rim, 
 
 Changes: the shape of the glass (a dome, bubbles, a pill or a rounded slab), what lies under it (type, stripes, a brand shape), light or dark ground, how thick it is and how wide its curved rim is.
 
-Text that must be read sits outside the glass, or the glass covers only part of it; reading through the rim is hard.
+Text that must be read sits outside the glass, or under the flat middle of a pill or slab; reading through a dome or a rim is hard.
 
 ## With the sample brand (TensorLab)
 
@@ -39,10 +39,11 @@ How it works, as in kube.io's write-up on Liquid Glass in the browser: the glass
 
 ## Examples
 
-- [`examples/lens.html`](examples/lens.html): a glass dome on the three-line headline "The tools work. The gaps don't.", calm in the middle, warped at the rim.
+- [`examples/lens.html`](examples/lens.html): a long pill of glass over the line "Look closer."; the flat middle keeps the words readable, the round ends bend the letters under them.
 
 Other images made while building the style (description only):
 
+- A glass dome on a three-line headline: striking, but the words under the dome get hard to read.
 - Four bubbles of different sizes over a blue disc crossed by a yellow bar, on navy; "Same data, a clearer look."
 - A pill of glass across blue stripes, flat in the middle, bending the stripes at its round ends, with a Vietnamese line, "Nhìn rõ chỗ hở giữa các công cụ".
 
