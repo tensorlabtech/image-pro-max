@@ -6,7 +6,6 @@
    condensed bold sans headlines, coarse halftone pictures, dense ruled columns, a paper fold.
    Use: <main class="frame" data-style="newsprint" style="--size-m:…; --size-s:…">, and at the end of the page add
    <script src="{{STYLES}}/newsprint/newsprint.js"></script> for paper grain, the fold and halftone pictures. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=block');
 
 [data-style="newsprint"] {
   --m: calc(min(var(--width), var(--height)) / 16);

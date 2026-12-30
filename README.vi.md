@@ -56,7 +56,7 @@ Bấm vào ảnh để đọc ghi chú của style (tiếng Anh).
 
 ## Cài
 
-Máy cần Google Chrome, Python 3 có Pillow (`python3 -m pip install --user pillow`) và mạng để tải font từ Google Fonts. Hoặc nhờ AI cài giúp như mục [Bắt đầu nhanh](#bắt-đầu-nhanh).
+Máy cần Google Chrome và Python 3. Font đi kèm skill. Pillow không bắt buộc (`python3 -m pip install --user pillow`), chỉ dùng để so logo với nền. Hoặc nhờ AI cài giúp như mục [Bắt đầu nhanh](#bắt-đầu-nhanh).
 
 **Claude Code**, dạng plugin. Trong một phiên:
 

@@ -4,7 +4,6 @@
   s.textContent = `
 /* Screenshot style (knowledge: styles/screenshot/notes.md). A phone-style card, chat or note sitting on a wall in
    window light (a background from frame/backgrounds.js), a flat color or a dark screen. Use: <main class="frame" data-style="screenshot" style="--size-m:…; --size-s:…">. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=block');
 
 [data-style="screenshot"] {
   --u: calc(var(--width) / 1080);

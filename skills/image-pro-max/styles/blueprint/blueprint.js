@@ -4,7 +4,6 @@
   s.textContent = `
 /* Blueprint style (knowledge: styles/blueprint/notes.md). Primary-color background, lines and text in white (--on-primary).
    Use: <main class="frame" data-style="blueprint" style="--size-m:…px; --size-s:…px"> and load blueprint.js at the end of body. */
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=block');
 
 [data-style="blueprint"] {
   --m: calc(min(var(--width), var(--height)) / 12);  /* default sheet margin, matches blueprint.js */

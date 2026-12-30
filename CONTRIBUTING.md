@@ -8,7 +8,7 @@ Thanks for wanting to lend a hand. New styles, bug fixes, new examples and fixes
 
 ## Set up
 
-You need Google Chrome, Python 3 with Pillow, and a network connection to load fonts from Google Fonts.
+You need Google Chrome and Python 3 with Pillow.
 
 ```
 git clone https://github.com/<your-account>/image-pro-max.git

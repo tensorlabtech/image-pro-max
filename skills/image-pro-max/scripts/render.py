@@ -17,6 +17,7 @@ import re
 import shlex
 import subprocess
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import common as C
 
@@ -27,6 +28,18 @@ NO_LOGO_JS = """<style>img[src$="#no-logo"]{display:none!important}</style><scri
 document.addEventListener('DOMContentLoaded',()=>{for(const im of document.querySelectorAll('img[src$="#no-logo"]')){let n=im;
 while(n.parentElement&&n.parentElement!==document.body&&!n.parentElement.matches('.frame,[data-style]')&&n.parentElement.children.length===1&&!n.parentElement.textContent.trim())n=n.parentElement;
 n.remove();}});</script>"""
+
+
+def font_links(font, folder):
+    """Stylesheets that load the brand's font. font.css wins (a URL, or a file in the brand folder). A font that is not
+    kept in the skill comes from Google Fonts, one request per weight: a weight the font lacks only fails its own request."""
+    css, name = font.get("css"), font.get("main")
+    if css:
+        return [css if re.match(r"(https?|file|data):", css) else (folder / css).resolve().as_uri()]
+    if not name or name in C.FONTS_BUNDLED:
+        return []
+    base = "https://fonts.googleapis.com/css2?display=block&amp;family=" + quote_plus(name)
+    return [base] + [f"{base}:wght@{w}" for w in (300, 500, 600, 700, 800, 900)]
 
 
 def data_uri(data, suffix):
@@ -80,7 +93,7 @@ def main():
               + f"--width:{width}px;--height:{height}px;--margin:{margin}px;}}"
               + f"@page{{size:{width}px {height}px;margin:0}}")
     # Put the tokens after every <link>/<style> of the page so they win.
-    extra = f'<link rel="stylesheet" href="{font["css"]}">\n' if font.get("css") else ""
+    extra = "".join(f'<link rel="stylesheet" href="{u}">\n' for u in font_links(font, Path(b["_folder"])))
     page = page.replace("</head>", f"{extra}<style id=\"brand-tokens\">{tokens}</style>\n</head>", 1)
     tmp = src.with_name("_render-" + src.name)
     tmp.write_text(page, encoding="utf-8")
@@ -104,20 +117,33 @@ def main():
         "colors": colors, "brand": b["_folder"], "has_logo": C.has_logo(b), "measured": measured},
         ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Image → {png} ({int(width * scale)}×{int(height * scale)})" + (f", PDF → {png.with_suffix('.pdf')}" if a.pdf else ""))
-    print("Next: check.py", png)
+    import check
+    report, fails = check.check(png)
+    print("\n" + report)
+    if fails:
+        print("\nNOT READY: fix every FAIL and render again before showing this image to anyone.")
 
 
-MEASURE_JS = """<script>document.fonts.ready.then(()=>{const W=__W__,H=__H__;let min=1e9,minText='',over=[],words=[],tight=[],heavy=[];
+MEASURE_JS = """<script>document.fonts.ready.then(async()=>{const W=__W__,H=__H__;let min=1e9,minText='',over=[],words=[],tight=[],heavy=[],byFont={};
+const GENERIC=/^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-.*|math|emoji|inherit)$/;
 for(const el of document.body.querySelectorAll('*')){const t=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
 if(!t||el.closest('[data-copy]'))continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
 const f=parseFloat(cs.fontSize);if(f<min){min=f;minText=t.slice(0,40);}
 const r=el.getBoundingClientRect();if(!el.closest('.bleed')&&(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1))over.push(t.slice(0,40));
 words.push(t);
+const fam=cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g,'');if(!GENERIC.test(fam)){const k=cs.fontStyle+'|'+fam;byFont[k]=(byFont[k]||'')+(cs.textTransform==='uppercase'?t.toUpperCase():t);}
 if(f>=80&&+cs.fontWeight>=700)heavy.push(t.slice(0,30)+' ('+Math.round(f)+'px, '+cs.fontWeight+')');
 if(/[ẤẦẨẪẬẮẰẲẴẶẾỀỂỄỆỐỒỔỖỘỚỜỞỠỢỨỪỬỮỰÃẼĨÕŨỸ]/.test(t.toUpperCase()===t?t:'')||(/[ẤẦẨẪẬẮẰẲẴẶẾỀỂỄỆỐỒỔỖỘỚỜỞỠỢỨỪỬỮỰ]/.test(t.toUpperCase())&&cs.textTransform==='uppercase')){const lh=parseFloat(cs.lineHeight)/f;if(lh&&lh<1.03&&r.height>f*1.6)tight.push(t.slice(0,30)+' ('+lh.toFixed(2)+')');}}
+// A letter the font does not have is drawn by the next font in the list, so its width follows that next font.
+const pen=document.createElement('canvas').getContext('2d'),fallback=[];
+const wide=(c,st,f,next)=>{pen.font=st+' 200px "'+f+'", '+next;return pen.measureText(c).width;};
+for(const k in byFont){const [st,f]=k.split('|'),letters=[...new Set(byFont[k].normalize('NFC').match(/\\p{L}/gu)||[])];
+try{await document.fonts.load(st+' 200px "'+f+'"',letters.join(''));}catch(e){}
+const miss=letters.filter(c=>Math.abs(wide(c,st,f,'monospace')-wide(c,st,f,'serif'))>.5);
+if(miss.length)fallback.push({font:f,missing:miss.slice(0,12).join(' '),all:miss.length>letters.length*.6});}
 let icon=0;for(const ic of document.querySelectorAll('svg.icon'))icon=Math.max(icon,ic.getBoundingClientRect().height);
 const logos=[];for(const im of document.querySelectorAll('img[src*="#logo"]')){const r=im.getBoundingClientRect();if(r.width>2&&r.height>2&&getComputedStyle(im).visibility!=='hidden')logos.push({white:/#logo-white$/.test(im.getAttribute('src')),x:r.left,y:r.top,w:r.width,h:r.height});}
-const res={logos:logos,largest_icon:Math.round(icon),smallest_text_px:min,smallest_text:minText,words:words.join(' ').split(/\\s+/).filter(Boolean).length,overflow:over.slice(0,5),tight_diacritics:tight.slice(0,5),heavy_large:heavy.slice(0,5)};
+const res={fallback:fallback,logos:logos,largest_icon:Math.round(icon),smallest_text_px:min,smallest_text:minText,words:words.join(' ').split(/\\s+/).filter(Boolean).length,overflow:over.slice(0,5),tight_diacritics:tight.slice(0,5),heavy_large:heavy.slice(0,5)};
 const sw=document.querySelector('[data-style]');if(sw){const cs=getComputedStyle(sw),r0=sw.getBoundingClientRect(),pl=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||0;
 const tr=cs.gridTemplateColumns.split(' ').map(parseFloat);let x=r0.left+pl,starts=[],ends=[];for(const w of tr){starts.push(x);ends.push(x+w);x+=w+g;}
 const sizes=new Set(),weights=new Set(),centered=[],offgrid=[];

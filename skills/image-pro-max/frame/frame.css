@@ -4,7 +4,7 @@
    and --margin (6% of the short side) before rendering.
    Large text uses a medium weight; the smallest text size is common.MIN_TEXT. */
 
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&display=block');
+@import url('fonts/fonts.css');
 
 :root {
   --paper: #FFFFFF;

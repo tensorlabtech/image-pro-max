@@ -9,7 +9,10 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:      # only the logo-against-background check needs it
+    Image = None
 
 import common as C
 
@@ -17,17 +20,16 @@ BANNED = [
     (r"<img[^>]*(stock|unsplash|pexels|pixabay|shutterstock)", "stock photo"),
 ]
 ALWAYS_OK = {"#FFFFFF", "#FFF"}
+HEAVY_STYLES = {"neo-brutalism", "swiss-punk", "kinetic-type", "newsprint"}   # heavy type is part of the style
 
 
 def hexes(text):
     return {h.upper() for h in re.findall(r"#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b", text)}
 
 
-def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(2)
-    png = Path(sys.argv[1]).resolve()
+def check(png):
+    """(report, fails) for a rendered image. Also writes the report next to it."""
+    png = Path(png).resolve()
     meta = C.read_json(png.with_suffix(".render.json"))
     if not meta:
         C.fail("No .render.json next to the image: render it with render.py first.")
@@ -80,6 +82,12 @@ def main():
     if not m:
         warns.append("Could not measure text in the browser: check the text size by eye, see design.md.")
     else:
+        for x in m.get("fallback", []):
+            if x["all"]:
+                fails.append(f"The font {x['font']} did not load, so the text is drawn in a substitute such as Arial. Use a font kept in the skill "
+                             f"({', '.join(sorted(C.FONTS_BUNDLED))}), or give the brand's font file in font.css.")
+            else:
+                fails.append(f"The font {x['font']} has no {x['missing']}: those letters are drawn in another font. Pick a font that covers this language.")
         floor = C.MIN_TEXT[fmt]
         if m["smallest_text_px"] < floor:
             fails.append(f"Smallest text is {m['smallest_text_px']:.0f}px (\"{m['smallest_text']}\"); the {fmt} format needs {floor}px or more to read on a phone.")
@@ -97,21 +105,25 @@ def main():
                              "Look at the size of the object and the thin-line layer (dimensions, callouts, center lines).")
         if m.get("largest_icon", 0) > 1.6 * m["smallest_text_px"]:
             fails.append(f"An icon is {m['largest_icon']}px tall, more than 1.6× the smallest text: icons stay small next to a label or list item, never the main picture.")
-        if m.get("heavy_large"):
+        if m.get("heavy_large") and style not in HEAVY_STYLES:
             warns.append("Large text at weight 700 or more tends to look heavy and smudgy: " + "; ".join(m["heavy_large"])
                          + ". The bigger the text, the lighter it can be (about 400–600).")
         if m["overflow"]:
             fails.append("Text runs outside the frame: " + "; ".join(m["overflow"]) + ". If it bleeds on purpose, wrap it in class bleed.")
 
     # 5. The file itself
-    im = Image.open(png).convert("RGB")
+    size = C.png_size(png)
     want = (round(meta["width"] * meta["scale"]), round(meta["height"] * meta["scale"]))
-    if im.size != want:
-        fails.append(f"Size is {im.size[0]}×{im.size[1]}, should be {want[0]}×{want[1]}.")
+    if size != want:
+        fails.append(f"Size is {size[0]}×{size[1]}, should be {want[0]}×{want[1]}.")
     # The logo must show against what is right around it (the source alone can't tell what ends up behind it)
-    k = im.size[0] / meta["width"]
+    k = size[0] / meta["width"]
+    logos = (m or {}).get("logos", [])
+    im = Image.open(png).convert("RGB") if Image and logos else None
+    if logos and not im:
+        warns.append("Pillow is not installed, so the logo was not compared with its background: look at it yourself.")
     lin = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
-    for lg in (m or {}).get("logos", []):
+    for lg in logos if im else []:
         pad = 8
         x0, y0 = max(0, lg["x"] - pad), max(0, lg["y"] - pad)
         x1, y1 = min(meta["width"], lg["x"] + lg["w"] + pad), min(meta["height"], lg["y"] + lg["h"] + pad)
@@ -129,13 +141,21 @@ def main():
         if not lg["white"] and bg < .03:
             warns.append("The color logo sits on a very dark area: check that it shows, or use the white version.")
 
-    lines = [f"# Check {png.name}", "", f"Style {style} · {fmt} · {im.size[0]}×{im.size[1]}", ""]
+    lines = [f"# Check {png.name}", "", f"Style {style} · {fmt} · {size[0]}×{size[1]}", ""]
     lines += [f"- FAIL: {x}" for x in fails] + [f"- WARN: {x}" for x in warns]
     if not fails and not warns:
         lines.append("- PASS on everything a machine can check.")
     lines += ["", "Still look at it yourself, as in \"Look before you deliver\" in design.md, next to the style's preview and example."]
     report = "\n".join(lines)
     png.with_suffix(".check.md").write_text(report + "\n", encoding="utf-8")
+    return report, fails
+
+
+def main():
+    if len(sys.argv) != 2:
+        print(__doc__)
+        sys.exit(2)
+    report, fails = check(sys.argv[1])
     print(report)
     sys.exit(1 if fails else 0)
 

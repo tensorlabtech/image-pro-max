@@ -23,6 +23,10 @@ Knowledge drawn from Riso print shops' guides and articles about this kind of pr
 
 [`risograph.js`](risograph.js) fakes the print: it fills each layer `<svg class="ri-layer" data-ink="primary|accent">` with its ink color, punches fine grain and makes the ink heavier in some places and lighter in others, shifts the accent layer a few px out of register, blends the layers as an overprint (multiply), and prints a halftone when a shape has `data-halftone`. HTML text with class `ri-text` gets the same grain; if the primary is too light to read on the paper, the text is printed in the accent (or ink) instead. Syntax at the top of the file. The CSS in the same file sets up the paper, the text and the layers.
 
+Shapes drawn by your own script must be in the page before the tag that loads `risograph.js`, or they get no ink. A primary shape touching an accent shape prints a dark edge where they overlap: overlap on purpose, or leave a gap of about 5px.
+
+Choosing two inks without a brand: one dark enough for text, one light and warm or bright, both written in `brand.json` as `primary` and `accent`. Look at the overlap color before settling.
+
 To keep part of a later layer from printing over a shape in front of it (like a stack of paper where the top sheet hides the rest), clip that part with a `clipPath` inside the same layer.
 
 ## Examples

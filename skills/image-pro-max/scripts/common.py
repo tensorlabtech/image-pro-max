@@ -4,6 +4,7 @@ import colorsys
 import json
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -37,6 +38,9 @@ MAX_WORDS = {"square": 25, "portrait": 30, "story": 30, "landscape": 20, "cover"
 # Fonts already rendered with stacked Vietnamese diacritics (Ỗ Ữ Ặ Ẳ) and seen complete and clear of the line
 # above. A suggestion, not a rule: other fonts work once tested. Text in a logo is always the real logo file.
 FONTS_CHECKED = {"Google Sans Flex", "Google Sans Code", "Noto Serif Display", "Fraunces"}
+
+# Fonts kept in frame/fonts, so they render the same on every machine, with or without a network.
+FONTS_BUNDLED = {"Google Sans Flex", "Google Sans Code", "Fraunces"}
 
 # Five color roles. The CSS variable names are the same for every brand.
 ROLES = ("primary", "accent", "dark", "ink", "light")
@@ -202,6 +206,14 @@ def find_chrome():
         if Path(p).exists():
             return p
     return None
+
+
+def png_size(p):
+    """(width, height) from the PNG header."""
+    head = Path(p).read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        fail(f"{p} is not a PNG.")
+    return struct.unpack(">II", head[16:24])
 
 
 def read_json(p, default=None):

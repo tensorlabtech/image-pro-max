@@ -24,6 +24,10 @@ jobs:
       # Some examples use icons from the Solar set, which is fetched once per machine.
       - name: Fetch the Solar icon set
         run: mkdir -p ~/.image-pro-max/solar && cd ~/.image-pro-max/solar && npm pack @iconify-json/solar && tar -xzf iconify-json-solar-*.tgz
+      - name: Test the faults that reached users before
+        env:
+          CHROME_SHOT: node ${{ github.workspace }}/tests/shot.mjs {url} {out} {w} {h} {s}
+        run: python tests/test_faults.py
       - name: Render the examples and run the checker
         env:
           CHROME_SHOT: node ${{ github.workspace }}/tests/shot.mjs {url} {out} {w} {h} {s}

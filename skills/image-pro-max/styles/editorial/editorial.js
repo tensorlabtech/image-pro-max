@@ -4,7 +4,6 @@
   s.textContent = `
 /* Editorial style (knowledge: styles/editorial/notes.md). Fraunces serif for headlines, Google Sans Flex for small text,
    white or light paper, ink, one accent color. Use: <main class="frame" data-style="editorial" style="--size-m:…; --size-s:…">. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=block');
 
 [data-style="editorial"] {
   --m: calc(min(var(--width), var(--height)) / 12);

@@ -43,6 +43,8 @@ An AI draws what it has seen most, so it drifts to the defaults: a headline, a p
 - Shrink it to about 380px wide: within a second you know what it says.
 - Cover the text: the picture still tells the message.
 - All text reads, diacritics are complete, and no word sits alone on a line.
+- The main object holds up when you zoom in: one closed outline, one shadow in one direction, no doubled tips or edges, no stray lines, every part a different color from the background behind it.
+- Text and the main object do not touch or crowd each other.
 - Nothing looks unfinished or like a web page.
 - Try removing one thing; if the image is no worse without it, remove it for good.
 

@@ -31,7 +31,7 @@ It answers, and writes the text on the image, in the language you write in.
 When someone asks you to set up or install this skill, the result should be:
 
 1. **The skill is installed** where your tool reads skills (see [Install](#install)). In Claude Code you can run the two `claude plugin` commands from a shell; if that isn't available, copy `skills/image-pro-max` into `~/.claude/skills/`. Codex and Gemini CLI both read `~/.agents/skills/`.
-2. **It can render:** Google Chrome is installed (or Chromium; set `CHROME` to its path if it isn't found), and Python 3 has Pillow (`python3 -m pip install --user pillow`). Tell the user plainly about anything you couldn't install.
+2. **It can render:** Google Chrome is installed (or Chromium; set `CHROME` to its path if it isn't found), and Python 3. Pillow is optional (`python3 -m pip install --user pillow`), for checking a logo against its background. Tell the user plainly about anything you couldn't install.
 3. **The brand is set, or skipped:** ask the user one question: do they have a logo or brand colors? If yes, create `~/.image-pro-max/brand/` with a `brand.json` (and their logo files) as described in [`skills/image-pro-max/brand/README.md`](skills/image-pro-max/brand/README.md); one main color is enough. If no, skip it: the neutral default works with no logo.
 4. **They see a first image:** render one example with their brand (or the default), for instance `styles/swiss/examples/gap.html` copied to a working folder, run `check.py` on it, and show them the PNG.
 
@@ -41,7 +41,7 @@ Don't put a brand folder inside the skill folder, so updates don't overwrite it.
 
 - **Many styles,** one folder each: notes drawn from real work (`notes.md`), the style's CSS and drawing code, one HTML example, and a preview made in the style itself.
 - **Rendered in Chrome:** `render.py` turns an HTML file into a PNG or PDF at the right size: square, 4:5 portrait, story, landscape, cover, slide, poster, thumbnail.
-- **Checks itself:** `check.py` catches text too small to read on a phone, text running out of the frame, Vietnamese diacritics touching the line above, colors outside the palette, the wrong logo version for the background.
+- **Checks itself:** every render runs `check.py`, which catches fonts that did not load, letters the font lacks, text too small to read on a phone, text running out of the frame, Vietnamese diacritics touching the line above, colors outside the palette, the wrong logo version for the background.
 - **Brand kept separate:** one `brand.json`, one color is enough, the logo is optional. Change the brand and every style follows.
 
 ## The styles
@@ -68,7 +68,7 @@ Click a picture to read the style's notes.
 
 ## Install
 
-You need Google Chrome, Python 3 with Pillow (`python3 -m pip install --user pillow`), and internet access for Google Fonts. Or just ask your AI to set it up (see [Quick start](#quick-start)).
+You need Google Chrome and Python 3. The fonts come with the skill. Pillow is optional (`python3 -m pip install --user pillow`), for checking a logo against its background. Or just ask your AI to set it up (see [Quick start](#quick-start)).
 
 **Claude Code**, as a plugin. In a session:
 

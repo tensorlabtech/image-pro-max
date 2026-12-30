@@ -69,7 +69,7 @@ Two more are worked out for you: `--on-primary` and `--on-accent`, the text colo
 
 ### Font
 
-`font.main` is the main typeface (`--font-main`). For a font that isn't on Google Fonts, put the path or URL of its CSS in `font.css`. Some styles bring their own type as part of the style (the serif of Editorial, the typewriter face of Blueprint), and Kinetic type needs a variable font with a width axis, such as Google Sans Flex.
+`font.main` is the main typeface (`--font-main`). Google Sans Flex, Fraunces and Google Sans Code come with the skill; any other name is loaded from Google Fonts. For a font that isn't there, put the URL of its CSS, or a CSS file in this folder, in `font.css`. `check.py` fails when the font did not load or lacks letters your text uses. Some styles bring their own type as part of the style (the serif of Editorial, the typewriter face of Blueprint), and Kinetic type needs a variable font with a width axis, such as Google Sans Flex.
 
 If your images are in Vietnamese, render "ỖỮẶẲ ỗữặẳ" large in a new font before using it, check the marks are complete and clear of the line above, then add the name to `FONTS_CHECKED` in `scripts/common.py`.
 

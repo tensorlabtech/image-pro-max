@@ -2,7 +2,6 @@
 (function () {
   const s = document.createElement('style');
   s.textContent = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Google+Sans+Code:wght@300..800&display=block');
 /* Collage style (knowledge: styles/collage/notes.md). Paper scraps and cut-out UI pieces glued over each other, tilted a few
    degrees, torn edges, tape, letters cut from many sources. Use: <main class="frame" data-style="collage" style="--size-m:…; --size-s:…">,
    each piece is a .cl-piece placed absolutely (left/top/width/height, --tilt), load {{STYLES}}/collage/collage.js. */

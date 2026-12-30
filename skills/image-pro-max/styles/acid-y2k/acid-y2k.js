@@ -2,7 +2,6 @@
 (function () {
   const s = document.createElement('style');
   s.textContent = `
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&display=block');
 /* Acid Y2K style (knowledge: styles/acid-y2k/notes.md). Chrome surfaces mixed from the brand colors, a perspective
    wireframe grid, HUD frames, four-point stars, wide type. Use: <main class="frame" data-style="acid-y2k" style="…">,
    <svg class="ac-art" viewBox="0 0 W H">, load {{STYLES}}/acid-y2k/acid-y2k.js and call Acid.*. */

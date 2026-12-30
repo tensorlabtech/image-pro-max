@@ -1,6 +1,6 @@
 {
   "name": "image-pro-max",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Still images built in code, in many graphic styles. Colors, font and logo come from a small brand file; works with no brand at all.",
   "keywords": ["image", "poster", "social", "design", "vietnamese"],
   "skills": "./skills",
