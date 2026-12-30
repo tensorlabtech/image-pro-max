@@ -30,16 +30,22 @@ while(n.parentElement&&n.parentElement!==document.body&&!n.parentElement.matches
 n.remove();}});</script>"""
 
 
+GOOGLE_FONTS = ("https://fonts.googleapis.com/css2?display=block&amp;family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100"
+                "&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Google+Sans+Code:wght@300..800")
+
+
 def font_links(font, folder):
     """Stylesheets that load the brand's font. font.css wins (a URL, or a file in the brand folder). A font that is not
     kept in the skill comes from Google Fonts, one request per weight: a weight the font lacks only fails its own request."""
     css, name = font.get("css"), font.get("main")
+    # A copy of the skill without its font files (some places only keep text files) gets them from Google Fonts.
+    own = [] if (C.FRAME / "fonts" / "fonts.css").exists() else [GOOGLE_FONTS]
     if css:
-        return [css if re.match(r"(https?|file|data):", css) else (folder / css).resolve().as_uri()]
+        return own + [css if re.match(r"(https?|file|data):", css) else (folder / css).resolve().as_uri()]
     if not name or name in C.FONTS_BUNDLED:
-        return []
+        return own
     base = "https://fonts.googleapis.com/css2?display=block&amp;family=" + quote_plus(name)
-    return [base] + [f"{base}:wght@{w}" for w in (300, 500, 600, 700, 800, 900)]
+    return own + [base] + [f"{base}:wght@{w}" for w in (300, 500, 600, 700, 800, 900)]
 
 
 def data_uri(data, suffix):

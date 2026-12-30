@@ -82,8 +82,11 @@ def check(png):
     if not m:
         warns.append("Could not measure text in the browser: check the text size by eye, see design.md.")
     else:
-        for x in m.get("fallback", []):
-            if x["all"]:
+        for x in {x["font"]: x for x in m.get("fallback", [])}.values():
+            if x["all"] and x["font"] in C.FONTS_BUNDLED:
+                fails.append(f"The font {x['font']} did not load, so the text is drawn in a substitute such as Arial. This copy of the skill has no font files "
+                             "in frame/fonts and Google Fonts can't be reached: get the whole skill from https://github.com/tensorlabtech/image-pro-max.")
+            elif x["all"]:
                 fails.append(f"The font {x['font']} did not load, so the text is drawn in a substitute such as Arial. Use a font kept in the skill "
                              f"({', '.join(sorted(C.FONTS_BUNDLED))}), or give the brand's font file in font.css.")
             else:
